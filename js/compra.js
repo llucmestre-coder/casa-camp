@@ -20,12 +20,13 @@
   const NOMS = { lot: 'Lot de vedella de 5 kg', 'mitja-canal': 'Mitja canal', canal: 'Canal sencera' };
   const FOTOS = { lot: 'assets/fotos/lot-840.webp', 'mitja-canal': 'assets/fotos/canal.webp', canal: 'assets/fotos/canal.webp' };
 
-  const camps = ['nom', 'cognoms', 'telefon', 'email', 'adreca', 'cp', 'poblacio'];
+  // En l'ordre de la pàgina: el primer amb error és el que rep el focus
+  const camps = ['cp', 'poblacio', 'adreca', 'nom', 'cognoms', 'telefon', 'email'];
   const el = (id) => document.getElementById(id);
 
-  // `mode` ('recollida' | 'casa') i `poble`: l'enviament a les rodalies, res triat d'entrada. `sub`: la subscripció, apagada
-  // d'entrada. `noAvis`: la casella de la P45 (desmarcada).
-  const S = { producte: 'lot', lots: 1, mode: null, poble: null, sub: { on: false, freq: D.subscripcio.frequenciaPerDefecte }, noAvis: false, cpAnterior: '', poblacioAuto: '' };
+  // `mode` ('recollida' | 'casa'): com el vol, res triat d'entrada (es tria abans de cap dada; el pastor, 15/11/2026).
+  // `poble`: si el CP és de diversos pobles. `sub`: la subscripció, apagada d'entrada. `noAvis`: la casella de la P45.
+  const S = { producte: 'lot', lots: 1, mode: null, poble: null, sub: { on: false, freq: D.subscripcio.frequenciaPerDefecte }, noAvis: false, cpAnterior: '' };
 
   const aPart = () => !D.productes[S.producte].ocupaPlaces;
   const maxLots = () => (S.producte === 'lot' ? M.maxLotsPerComanda('lot') || M.placesPerTanda() : 1);
@@ -58,42 +59,61 @@
     return `En aquesta tanda ${cap} i en demanes ${S.lots}. ${C.fraseTandaSeguent(a.dataLimit)}`;
   }
 
-  const opcionsEnviament = () => ({ mode: S.mode, poble: S.poble, lots: S.lots });
-  // Recollida a Sort (zona de Sort): la pàgina no demana l'adreça ni les notes d'entrega
-  const recollidaSort = () => !aPart() && S.mode === 'recollida' && D.zonaDeCP(el('f-cp').value) === 'rodalies';
+  const opcionsEnviament = () => (aPart() ? { lots: S.lots } : { mode: S.mode, poble: S.poble, lots: S.lots });
+  // Recollida a Sort (la pot triar tothom): la pàgina no demana codi postal, població ni adreça
+  const recollidaSort = () => !aPart() && S.mode === 'recollida';
+  // Ens l'han de portar: «A casa» o, per a les canals (no van per tandes), sempre
+  const portem = () => aPart() || S.mode === 'casa';
 
   function etiquetes() {
-    const r = C.resumCompra(S.producte, S.lots, el('f-cp').value, opcionsEnviament());
+    // Sense triar com el vol, cap codi postal compta (si no, un CP de Catalunya ja donaria un preu)
+    const r = C.resumCompra(S.producte, S.lots, portem() ? el('f-cp').value : '', opcionsEnviament());
     r.concepte = S.producte === 'lot' ? `Lots (${S.lots} × ${r.unitari})` : NOMS_CANAL[S.producte];
     return r;
   }
 
-  /* ---------- Enviament segons el codi postal (variant B del prototip, 07/11/2026) ---------- */
+  /* ---------- Com el vol (el pastor, 15/11/2026) i enviament segons el codi postal ---------- */
 
+  const REC = D.enviament.rodalies.recollida;
   const TXT_TRUCA = `De moment no enviem fora de Catalunya. Truca’ns al <a href="${TEL_HREF}">${esc(TEL)}</a> i en parlem.`;
+  const TXT_FORA = `De moment no enviem fora de Catalunya. Pots venir a buscar-lo a ${esc(REC.nom)} o trucar-nos al <a href="${TEL_HREF}">${esc(TEL)}</a>. <button type="button" class="enllac-boto" id="passa-recollida">El recullo a ${esc(REC.nom)}</button>`;
 
-  // Les tres sortides: rodalies (interruptor «Recullo a Sort | A casa» i, si el CP és de diversos pobles, píndoles amb el
-  // preu a dins), resta de Catalunya (una frase amb el preu) i fora (frase amb el telèfon).
-  function htmlEnviament() {
+  // «Recullo a Sort | Envia-m'ho a casa», res triat d'entrada. Les canals no en porten: no van per tandes.
+  function htmlTria() {
+    if (aPart()) return '';
+    const radio = (valor, text) => `<label><input type="radio" name="env-mode" value="${valor}"${S.mode === valor ? ' checked' : ''}>${text}</label>`;
+    let h = `<div class="segment" role="radiogroup" aria-label="Com vols rebre el lot">${radio('recollida', 'Recullo a ' + esc(REC.nom))}${radio('casa', 'Envia-m’ho a casa')}</div>`;
+    if (S.mode === 'recollida') h += `<p class="nota entra"><strong>Sense cost.</strong> ${esc(REC.lloc)} · ${esc(REC.horari)}</p>`;
+    else if (!S.mode) h += '<p class="nota">Tria com el vols per poder continuar.</p>';
+    return h;
+  }
+
+  // A casa, sota el codi postal: Sort (o, si el CP és de diversos pobles, píndoles amb el preu a dins), resta de
+  // Catalunya (una frase amb el preu per caixa) i fora (no s'hi envia: recollir-lo a Sort o trucar).
+  function htmlZona() {
+    if (!portem()) return '';
     const cp = el('f-cp').value;
     const env = D.costEnviament(cp, opcionsEnviament());
-    if (!env.valid) return cp.trim() === '' ? '<p class="nota">Posa el codi postal i et diem què costa portar-te-ho.</p>' : '';
-    if (!env.enviable) return `<p class="nota entra">${TXT_TRUCA}</p>`;
+    if (!env.valid) return cp.trim() === '' ? '<p class="nota">Posa el codi postal i et diem què costa portar-te’l.</p>' : '';
+    if (!env.enviable) return `<p class="nota entra">${aPart() ? TXT_TRUCA : TXT_FORA}</p>`;
+    if (aPart()) return '';
     if (env.zona === 'catalunya') return `<p class="nota entra">Enviem a tota Catalunya, en fred, a <strong>${esc(env.etiqueta)} per caixa</strong>.</p>`;
-    const rec = D.enviament.rodalies.recollida;
-    const radio = (valor, text) => `<label><input type="radio" name="env-mode" value="${valor}"${S.mode === valor ? ' checked' : ''}>${text}</label>`;
-    let h = `<div class="entra"><div class="segment" role="radiogroup" aria-label="Com vols rebre el lot">${radio('recollida', 'Recullo a ' + esc(rec.nom))}${radio('casa', 'A casa')}</div>`;
-    if (S.mode === 'recollida') {
-      h += `<p class="nota"><strong>Sense cost.</strong> ${esc(rec.lloc)} · ${esc(rec.horari)}</p>`;
-    } else if (S.mode === 'casa') {
-      if (env.pobles.length > 1) {
-        h += `<fieldset class="pindoles"><legend class="legend-p">Quin poble?</legend>${env.pobles.map((p) => `<label class="pindola"><input type="radio" name="env-poble" value="${esc(p.nom)}"${S.poble === p.nom ? ' checked' : ''}>${esc(p.nom)}<small>${esc(p.etiqueta)}</small></label>`).join('')}</fieldset>`;
-      }
-      h += '<p class="nota">Te’l portem nosaltres, en fred, amb un preu fix per poble.</p>';
-    } else {
-      h += '<p class="nota">Tria com vols rebre el lot per poder continuar.</p>';
+    let h = '';
+    if (env.pobles.length > 1) {
+      h += `<fieldset class="pindoles"><legend class="legend-p">Quin poble?</legend>${env.pobles.map((p) => `<label class="pindola"><input type="radio" name="env-poble" value="${esc(p.nom)}"${S.poble === p.nom ? ' checked' : ''}>${esc(p.nom)}<small>${esc(p.etiqueta)}</small></label>`).join('')}</fieldset>`;
     }
-    return h + '</div>';
+    const preu = env.complet ? env.etiqueta : null;
+    h += env.complet && env.gratis
+      ? `<p class="nota"><strong>Sense cost.</strong> A ${esc(env.poble)} te’l portem nosaltres, en fred.</p>`
+      : `<p class="nota">Te’l portem nosaltres, en fred${preu ? `, per <strong>${esc(preu)}</strong>` : ''}.</p>`;
+    return `<div class="entra">${h}</div>`;
+  }
+
+  // El poble on el porta el pastor (rodalies): la població surt d'aquí i no es pregunta
+  function pobleRodalies() {
+    if (aPart() || S.mode !== 'casa') return '';
+    const env = D.costEnviament(el('f-cp').value, opcionsEnviament());
+    return env.zona === 'rodalies' ? env.poble || '' : '';
   }
 
   // Repinta una caixa només si l'HTML ha canviat, i el focus (si hi era dins) torna al mateix control
@@ -109,28 +129,36 @@
     }
   }
 
-  // L'adreça i les notes només surten quan ens han de portar la comanda: a casa (rodalies) o a la resta de Catalunya
-  // (i, per a les canals, a qualsevol codi postal de Catalunya). Primer va el codi postal i la tria d'enviament.
-  function adrecaVisible() {
-    const e = D.costEnviament(el('f-cp').value, opcionsEnviament());
-    if (!e.valid || !e.enviable) return false;
-    return aPart() || e.zona === 'catalunya' || S.mode === 'casa';
+  // Quins camps de l'entrega es veuen (el pastor, 15/11/2026: cap dada que no calgui per al mètode). Recollida: cap.
+  // A casa: el codi postal i, quan és d'un lloc on enviem, l'adreça; la població, només fora de les rodalies (a Sort ja
+  // la sabem).
+  function campsEntrega() {
+    const env = D.costEnviament(el('f-cp').value, opcionsEnviament());
+    const cp = portem();
+    const adreca = cp && env.valid && env.enviable;
+    return { cp, adreca, poblacio: adreca && (aPart() || env.zona !== 'rodalies') };
   }
 
   function renderEnviament() {
     const env = D.costEnviament(el('f-cp').value, opcionsEnviament());
-    repinta(el('env-tria'), aPart() ? (env.valid && !env.enviable ? `<p class="nota entra">${TXT_TRUCA}</p>` : '') : htmlEnviament());
-    // «Continua»: desactivat fins que es tria (rodalies) i, fora de Catalunya, passa a «Truca’ns»
-    const fora = env.valid && !env.enviable;
-    const falta = !aPart() && env.valid && env.enviable && !env.complet;
+    repinta(el('env-tria'), htmlTria());
+    repinta(el('env-zona'), htmlZona());
+    // «Continua»: desactivat fins que es tria com el vol (i el poble, si cal); fora de Catalunya, passa a «Truca’ns»
+    const fora = portem() && env.valid && !env.enviable;
+    const falta = !aPart() && (!S.mode || (S.mode === 'casa' && env.valid && env.enviable && !env.complet));
     el('continua').hidden = fora;
     el('truca').hidden = !fora;
     el('continua').disabled = falta;
     el('avis-tanda').hidden = fora;
-    const sense = !adrecaVisible();
-    el('camp-adreca').hidden = sense;
-    el('camp-notes').hidden = sense;
-    if (sense) posaError('adreca', null);
+    // Fora de Catalunya, a casa, només es pot trucar: cap dada del comprador (el jutge, 15/11/2026)
+    el('pas-dades-titol').hidden = fora;
+    el('camps-dades').hidden = fora;
+    const v = campsEntrega();
+    ['cp', 'poblacio', 'adreca'].forEach((c) => {
+      el('camp-' + c).hidden = !v[c];
+      if (!v[c]) posaError(c, null);
+    });
+    el('f-notes-label').textContent = portem() ? 'Notes per a l’entrega (opcional)' : 'Notes (opcional)';
   }
 
   /* ---------- Subscripció (variant B del prototip): només per al lot, apagada d'entrada ---------- */
@@ -178,7 +206,7 @@
   // Amb el lot recurrent encès, sota el total: què es paga avui i què es cobrarà a cada tanda següent
   function liniaRecurrent(e) {
     const hi = S.producte === 'lot' && M.subscripcioActiva() && S.sub.on && !!e.total && !aPart();
-    const text = hi ? `Avui pagues ${e.total}. A cada tanda següent, ${e.total} (${C.lots(S.lots)}${e.env.lliurament === 'recull' ? '' : ' + enviament'}).` : '';
+    const text = hi ? `Avui pagues ${e.total}. A cada tanda següent, ${e.total} (${C.lots(S.lots)}${e.env.lliurament === 'recull' || e.env.gratis ? '' : ' + enviament'}).` : '';
     ['d-recurrent', 'r-recurrent'].forEach((id) => {
       el(id).hidden = !hi;
       el(id).textContent = text;
@@ -197,14 +225,14 @@
     const e = etiquetes();
     posaXifra('lots', e.concepte);
     posaXifra('lots-imp', e.preu);
-    let env = 'Posa el codi postal i te’l calculem';
+    let env = S.mode === 'casa' ? 'Posa el codi postal i te’l calculem' : '—';
     let nota = '';
     if (aPart()) {
       // «Per acordar» és text nou (no és a PLA-COPY.md); la nota és la de PLA-COPY.md §4.8
       env = 'Per acordar';
       nota = 'Et trucarem per quedar el dia que te la portem.';
       if (e.env.valid && !e.env.enviable) { env = 'No s’hi envia'; nota = ''; }
-    } else if (e.env.valid) {
+    } else if (S.mode && e.env.valid) {
       if (!e.env.enviable) {
         env = 'No s’hi envia';
       } else if (!e.env.complet) {
@@ -254,22 +282,27 @@
     poblacio: { buit: 'Escriu la població.' },
   };
 
+  // Només el que es veu: qui recull no envia CP, població ni adreça; a Sort, la població és la del poble
   const valorsClient = () => ({
     nom: el('f-nom').value,
     cognoms: el('f-cognoms').value,
     telefon: el('f-telefon').value,
     email: el('f-email').value,
     adreca: recollidaSort() ? '' : el('f-adreca').value,
-    cp: el('f-cp').value,
-    poblacio: el('f-poblacio').value,
-    notes: recollidaSort() ? '' : el('f-notes').value,
+    cp: recollidaSort() ? '' : el('f-cp').value,
+    poblacio: recollidaSort() ? '' : pobleRodalies() || el('f-poblacio').value,
+    notes: el('f-notes').value,
   });
 
+  // Els errors dels camps amagats no compten: si el CP no és bo, l'adreça encara no surt i l'error és el del CP
   function erroresClient() {
     const v = valorsClient();
-    const r = M.validaClient(v, { sensAdreca: !adrecaVisible() });
+    const r = M.validaClient(v, { sensAdreca: recollidaSort() });
     const errors = Object.assign({}, r.errors);
     if (!v.cognoms.trim()) errors.cognoms = 'buit';
+    ['cp', 'poblacio', 'adreca'].forEach((c) => {
+      if (el('camp-' + c).hidden) delete errors[c];
+    });
     return errors;
   }
 
@@ -295,44 +328,36 @@
     input.addEventListener('input', () => {
       if (input.closest('.camp').classList.contains('amb-error') && !erroresClient()[c]) posaError(c, null);
       if (c === 'cp') {
-        // Un altre codi postal = una altra tria d'enviament: es torna a començar (res triat d'entrada)
+        // Un altre codi postal: el poble triat (si n'hi havia) ja no hi val; el mètode es queda
         const net = input.value.replace(/\s+/g, '');
         if (net !== S.cpAnterior) {
           S.cpAnterior = net;
-          S.mode = null;
           S.poble = null;
         }
-        ajustaPoblacio();
         renderDesglos('balanca');
       }
     });
   });
 
-  // La població de les rodalies s'omple sola (i només si el comprador no hi ha escrit res d'ell)
-  function ajustaPoblacio() {
-    const env = D.costEnviament(el('f-cp').value, opcionsEnviament());
-    const p = env.zona === 'rodalies' ? env.poble || (env.pobles.length === 1 ? env.pobles[0].nom : '') : '';
-    const camp = el('f-poblacio');
-    if (p && (camp.value.trim() === '' || camp.value === S.poblacioAuto)) {
-      camp.value = p;
-      S.poblacioAuto = p;
-    } else if (!p && S.poblacioAuto && camp.value === S.poblacioAuto) {
-      // Un altre codi postal: el poble que s'havia posat sol ja no hi val
-      camp.value = '';
-      S.poblacioAuto = '';
-    }
-  }
-
-  // Enviament, avisos i subscripció (tot canvia el desglossament; res no es desa fins a pagar)
-  el('env-tria').addEventListener('change', (e) => {
-    if (e.target.name === 'env-mode') {
-      S.mode = e.target.value;
-      if (S.mode === 'recollida') S.poble = null;
-    } else if (e.target.name === 'env-poble') {
-      S.poble = e.target.value;
-    } else return;
-    ajustaPoblacio();
+  // Com el vol, el poble i «El recullo a Sort» de fora de Catalunya (tot canvia el desglossament; res no es desa fins a pagar)
+  function triaMode(mode) {
+    S.mode = mode;
+    if (mode === 'recollida') S.poble = null;
     renderDesglos('balanca');
+  }
+  el('env-tria').addEventListener('change', (e) => {
+    if (e.target.name === 'env-mode') triaMode(e.target.value);
+  });
+  el('env-zona').addEventListener('change', (e) => {
+    if (e.target.name !== 'env-poble') return;
+    S.poble = e.target.value;
+    renderDesglos('balanca');
+  });
+  el('env-zona').addEventListener('click', (e) => {
+    if (e.target.id !== 'passa-recollida') return;
+    triaMode('recollida');
+    const r = el('env-tria').querySelector('input[value="recollida"]');
+    if (r) r.focus({ focusVisible: true });
   });
   el('sub-on').addEventListener('change', (e) => {
     S.sub.on = e.target.checked;

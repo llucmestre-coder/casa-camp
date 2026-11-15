@@ -67,21 +67,29 @@
           </div>
         </section>
 
+        <!-- Pas 2: el mètode primer (el pastor, 15/11/2026: no demanar més dades de les que calen). «Recullo a Sort» ho pot
+             triar tothom i no demana CP ni adreça; «A casa» demana el CP i, segons la zona, la població i l'adreça. -->
         <section class="pas" id="pas-2" aria-labelledby="pas-2-titol">
-          <h2 id="pas-2-titol">2. Les teves dades</h2>
-          <div class="camps">
-            <div class="camp"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="given-name" placeholder=" " aria-describedby="f-nom-err"><span class="error" id="f-nom-err" hidden></span></div>
-            <div class="camp"><label for="f-cognoms">Cognoms</label><input id="f-cognoms" name="cognoms" autocomplete="family-name" placeholder=" " aria-describedby="f-cognoms-err"><span class="error" id="f-cognoms-err" hidden></span></div>
-            <div class="camp"><label for="f-telefon">Telèfon</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " aria-describedby="f-telefon-err"><span class="error" id="f-telefon-err" hidden></span></div>
-            <div class="camp"><label for="f-email">Correu electrònic</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="f-email-err"><span class="error" id="f-email-err" hidden></span></div>
-            <div class="camp"><label for="f-cp">Codi postal</label><input id="f-cp" name="cp" autocomplete="postal-code" inputmode="numeric" placeholder=" " aria-describedby="f-cp-err"><span class="error" id="f-cp-err" hidden></span></div>
-            <div class="camp"><label for="f-poblacio">Població</label><input id="f-poblacio" name="poblacio" autocomplete="address-level2" placeholder=" " aria-describedby="f-poblacio-err"><span class="error" id="f-poblacio-err" hidden></span></div>
-          </div>
-          <!-- Enviament segons el codi postal (variant B del prototip, 07/11/2026). Ho pinta js/compra.js -->
+          <h2 id="pas-2-titol">2. Com el vols?</h2>
           <div class="env-tria" id="env-tria" aria-live="polite"></div>
-          <div class="camps camps-entrega">
+          <div class="camps camps-entrega" id="camps-casa">
+            <div class="camp" id="camp-cp"><label for="f-cp">Codi postal</label><input id="f-cp" name="cp" autocomplete="postal-code" inputmode="numeric" placeholder=" " aria-describedby="f-cp-err"><span class="error" id="f-cp-err" hidden></span></div>
+          </div>
+          <div class="env-zona" id="env-zona" aria-live="polite"></div>
+          <div class="camps camps-entrega" id="camps-adreca">
+            <div class="camp" id="camp-poblacio"><label for="f-poblacio">Població</label><input id="f-poblacio" name="poblacio" autocomplete="address-level2" placeholder=" " aria-describedby="f-poblacio-err"><span class="error" id="f-poblacio-err" hidden></span></div>
             <div class="camp ample" id="camp-adreca"><label for="f-adreca">Adreça</label><input id="f-adreca" name="adreca" autocomplete="street-address" placeholder=" " aria-describedby="f-adreca-err"><span class="error" id="f-adreca-err" hidden></span></div>
-            <div class="camp ample" id="camp-notes"><label for="f-notes">Notes per a l'entrega (opcional)</label><textarea id="f-notes" name="notes" autocomplete="off" placeholder=" " rows="2"></textarea></div>
+          </div>
+        </section>
+
+        <section class="pas" id="pas-dades" aria-labelledby="pas-dades-titol">
+          <h2 id="pas-dades-titol">3. Les teves dades</h2>
+          <div class="camps" id="camps-dades">
+            <div class="camp" id="camp-nom"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="given-name" placeholder=" " aria-describedby="f-nom-err"><span class="error" id="f-nom-err" hidden></span></div>
+            <div class="camp" id="camp-cognoms"><label for="f-cognoms">Cognoms</label><input id="f-cognoms" name="cognoms" autocomplete="family-name" placeholder=" " aria-describedby="f-cognoms-err"><span class="error" id="f-cognoms-err" hidden></span></div>
+            <div class="camp" id="camp-telefon"><label for="f-telefon">Telèfon</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " aria-describedby="f-telefon-err"><span class="error" id="f-telefon-err" hidden></span></div>
+            <div class="camp" id="camp-email"><label for="f-email">Correu electrònic</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="f-email-err"><span class="error" id="f-email-err" hidden></span></div>
+            <div class="camp ample" id="camp-notes"><label for="f-notes" id="f-notes-label">Notes (opcional)</label><textarea id="f-notes" name="notes" autocomplete="off" placeholder=" " rows="2"></textarea></div>
           </div>
           <!-- El desglossament de sota només es veu al mòbil (a l'escriptori el resum de l'esquerra és sempre a la vista) -->
           <div class="desglos" id="desglos" aria-live="polite">
@@ -102,7 +110,7 @@
         </section>
 
         <section class="pas" id="pas-3" aria-labelledby="pas-3-titol" hidden>
-          <h2 id="pas-3-titol">3. Pagament</h2>
+          <h2 id="pas-3-titol">4. Pagament</h2>
           <div id="pas-3-cos"></div>
         </section>
       </form>

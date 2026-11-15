@@ -72,21 +72,22 @@
         periodePendent: false,
       },
 
-      // Enviament (variant B del prototip, 07/11/2026). El preu del producte és igual per a tothom; només l'enviament
-      // depèn del codi postal, en tres zones:
-      //  1. `rodalies`: taula de pobles. El comprador tria «Recullo a Sort» (0 €) o «A casa» (preu del poble; el porta el
-      //     pastor amb vehicle refrigerat). Cada poble té la llista tancada dels seus CP (`cps`); un CP pot ser de diversos
-      //     pobles i llavors el full demana el poble. De moment només Sort; la resta, per al pastor (`pendentConfirmar`).
+      // Enviament (variant B del prototip, 07/11/2026; el pastor, 15/11/2026). El preu del producte és igual per a tothom.
+      // Primer es tria el mètode: «Recullo a Sort» (0 €, el pot triar tothom, sigui d'on sigui, i no demana CP) o «A casa».
+      // A casa, el cost depèn del codi postal, en tres zones:
+      //  1. `rodalies`: taula de pobles amb repartiment propi (el porta el pastor amb vehicle refrigerat) i preu per poble.
+      //     Cada poble té la llista tancada dels seus CP (`cps`); un CP pot ser de diversos pobles i llavors el full demana
+      //     el poble. Només Sort (25560), gratis: el pastor no reparteix als pobles del voltant (15/11/2026).
       //     `problemesRodalies()` diu si la taula està trencada (la prova és a PLA-eines/proves-magatzem).
       //  2. `catalunya`: la resta de CP que comencen per 08, 17, 25 o 43: preu fix per caixa (cost = caixes × preu).
       //     `lotsPerCaixa` és de mostra, pendent del pastor.
-      //  3. Fora de Catalunya: no s'hi envia (el full diu el telèfon).
+      //  3. Fora de Catalunya: no s'hi envia (el full proposa recollir-lo a Sort o trucar).
       // Les xifres `mostra` ensenyen `etiquetaMostra` (`00 €`), sigui quin sigui el valor intern. El nom del
       // transportista no surt mai a la web pública.
       enviament: {
         rodalies: {
           recollida: { nom: 'Sort', lloc: '[PENDENT: lloc exacte de la recollida a Sort]', horari: '[PENDENT: horari de la recollida]' },
-          pobles: [{ nom: 'Sort', cps: ['25560'], preuCasa: 0, preuMostra: true, etiquetaMostra: '00 €', pendentConfirmar: true }],
+          pobles: [{ nom: 'Sort', cps: ['25560'], preuCasa: 0, preuMostra: false }],
         },
         catalunya: { provincies: ['08', '17', '25', '43'], preuCaixa: 0, lotsPerCaixa: 1, mostra: true, etiquetaMostra: '00 €' },
       },
@@ -227,8 +228,10 @@
     };
 
     // Cost d'enviament per codi postal (variant B del prototip). `opcions`: { mode: 'recollida' | 'casa', poble, lots }.
-    //  - rodalies: sense `mode` no hi ha cost (`cal: 'mode'`); 'recollida' = 0 € i `lliurament: 'recull'`; 'casa' = preu del
-    //    poble i `lliurament: 'repartiment-propi'`; si el CP és de diversos pobles i no se'n dóna cap, `cal: 'poble'`.
+    //  - 'recollida' = 0 € i `lliurament: 'recull'`, sigui quin sigui el CP (també buit o de fora de Catalunya: recollir a
+    //    Sort ho pot triar tothom, 15/11/2026).
+    //  - rodalies: sense `mode` no hi ha cost (`cal: 'mode'`); 'casa' = preu del poble i `lliurament: 'repartiment-propi'`
+    //    (`gratis` si el preu és 0); si el CP és de diversos pobles i no se'n dóna cap, `cal: 'poble'`.
     //  - catalunya: caixes = ceil(lots / lotsPerCaixa); import = caixes × preu per caixa; `lliurament: 'transportista'`
     //    (el nom del transportista no surt mai a la web).
     //  - fora: `enviable: false`, sense cost (`lliurament: null`).
@@ -238,6 +241,7 @@
       const o = opcions || {};
       const base = { valid: false, cp: null, motiu: null, zona: null, enviable: false, complet: false, cal: null, lliurament: null, mode: null, poble: null, pobles: [], caixes: null, gratis: false, import: null, etiqueta: null, mostra: false };
       const v = d.validaCP(cp);
+      if (o.mode === 'recollida') return Object.assign(base, { valid: true, cp: v.valid ? v.cp : '', zona: d.zonaDeCP(cp), enviable: true, complet: true, lliurament: 'recull', mode: 'recollida', gratis: true, import: 0 });
       if (!v.valid) return Object.assign(base, { cp: v.cp, motiu: v.motiu });
       const zona = d.zonaDeCP(v.cp);
       const r = Object.assign(base, { valid: true, cp: v.cp, zona });
@@ -252,10 +256,9 @@
       r.pobles = d.poblesDeCP(v.cp);
       if (o.mode !== 'recollida' && o.mode !== 'casa') return Object.assign(r, { cal: 'mode' });
       r.mode = o.mode;
-      if (o.mode === 'recollida') return Object.assign(r, { complet: true, lliurament: 'recull', gratis: true, import: 0 });
       const triat = r.pobles.length === 1 ? r.pobles[0] : r.pobles.find((p) => p.nom === o.poble);
       if (!triat) return Object.assign(r, { cal: 'poble' });
-      return Object.assign(r, { complet: true, lliurament: 'repartiment-propi', poble: triat.nom, import: triat.import, etiqueta: triat.etiqueta, mostra: triat.mostra });
+      return Object.assign(r, { complet: true, lliurament: 'repartiment-propi', poble: triat.nom, gratis: triat.import === 0 && !triat.mostra, import: triat.import, etiqueta: triat.etiqueta, mostra: triat.mostra });
     };
 
     // Problemes de la taula de rodalies (llista de textos; buida = tot bé): un poble sense CP, un CP no vàlid o fora de

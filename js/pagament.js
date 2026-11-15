@@ -77,7 +77,7 @@
         <p>${recull ? `<b>El recolliràs a:</b> ${esc(D.enviament.rodalies.recollida.nom)} · ${esc(D.enviament.rodalies.recollida.lloc)} · ${esc(D.enviament.rodalies.recollida.horari)}` : `<b>T'arriba a:</b> ${esc(k.nom)} ${esc(k.cognoms)}, ${esc(k.adreca)}, ${esc(k.cp)} ${esc(k.poblacio)}`}</p>
         <p>${esc(recordatori(c))}</p>${c.subscripcio ? `
         <p>${esc(liniaSub(c.subscripcio, c.lots))}</p>
-        <p>${esc(`Avui pagues ${r.total || r.preu}. A cada tanda següent, ${r.total || r.preu} (${C.lots(c.lots)}${recull ? '' : ' + enviament'}).`)}</p>` : ''}
+        <p>${esc(`Avui pagues ${r.total || r.preu}. A cada tanda següent, ${r.total || r.preu} (${C.lots(c.lots)}${recull || r.env.gratis ? '' : ' + enviament'}).`)}</p>` : ''}
       </div>`;
     return r;
   }
@@ -294,14 +294,14 @@
       missatge('No hi ha cap comanda per pagar', 'Potser ja l’has pagada o ha passat massa estona. Torna a la web per fer-ne una.', false);
       return;
     }
-    const v = M.validaClient(c.client, { sensAdreca: !!c.enviament && c.enviament.mode === 'recollida' && D.zonaDeCP(c.client.cp) === 'rodalies' });
+    const v = M.validaClient(c.client, { sensAdreca: !!c.enviament && c.enviament.mode === 'recollida' && D.productes[c.producte].ocupaPlaces });
     if (!v.ok || !String(c.client.cognoms || '').trim()) {
       missatge('Falten dades de l’entrega', 'Torna a la pàgina de compra i revisa-les.', false);
       torna.href = C.ambPresentacio('compra.html');
       return;
     }
-    // Fora de Catalunya no es cobra res, ni el lot ni les canals
-    const zonaCP = D.costEnviament(c.client.cp);
+    // Fora de Catalunya no es cobra res, ni el lot ni les canals (tret que el lot es reculli a Sort)
+    const zonaCP = D.costEnviament(c.client.cp, c.enviament && D.productes[c.producte].ocupaPlaces ? { mode: c.enviament.mode } : null);
     if (zonaCP.valid && !zonaCP.enviable) {
       missatge('De moment no enviem fora de Catalunya', 'Truca’ns i en parlem.', true);
       return;

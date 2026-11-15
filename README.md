@@ -65,8 +65,9 @@ Quatre coses no són a `dades.js`, i s'han de canviar a mà als fitxers HTML:
 
 - **El telèfon** també és escrit directament a `index.html` (preguntes, peu, avís sense JavaScript i dades
   estructurades), a `404.html` i a `avis-legal.html`. Cerca `646` i canvia'l a tots.
-- **Els textos de la web** (hero, «Som a Casa Camp», preguntes) són a `index.html`. La frase de les rodalies diu
-  «rodalies de Sort» i s'ha de posar al dia amb els pobles reals.
+- **Els textos de la web** (hero, «Som a Casa Camp», preguntes) són a `index.html`. Si canvien les zones
+  d'enviament (ara: a casa gratis només a Sort), cal canviar també la franja de la fitxa i la pregunta «Quant costa
+  l'enviament?».
 - **El correu**, quan n'hi hagi un, s'ha d'afegir també al peu de `index.html` i a les tres pàgines legals.
 - **El logo** és `assets/logo.png`; el favicon, a `assets/favicon.ico` i `assets/favicon-32.png`.
 

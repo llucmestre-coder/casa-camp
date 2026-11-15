@@ -682,9 +682,11 @@
 
     /* ---------- Validació del comprador ---------- */
 
-    // `opcions.sensAdreca`: qui recull a Sort no cal que doni adreça (ni notes d'entrega); la resta de camps es demanen igual
+    // `opcions.sensAdreca`: qui recull a Sort no dona adreça, codi postal ni població (15/11/2026: no es demana més del
+    // que cal per al mètode); nom, cognoms, telèfon, correu i les notes (opcionals) es queden
     function validaClient(c, opcions) {
       const x = c || {};
+      const recull = !!(opcions && opcions.sensAdreca);
       const s = (v) => String(v === undefined || v === null ? '' : v).trim();
       const errors = {};
       if (!s(x.nom)) errors.nom = 'buit';
@@ -693,19 +695,21 @@
       const tel = s(x.telefon).replace(/[\s.\-]/g, '').replace(/^(\+34|0034)/, '');
       if (!tel) errors.telefon = 'buit';
       else if (!/^[6-9]\d{8}$/.test(tel)) errors.telefon = 'format';
-      if (!s(x.adreca) && !(opcions && opcions.sensAdreca)) errors.adreca = 'buit';
-      const cp = dades.validaCP(x.cp);
-      if (!cp.valid) errors.cp = cp.motiu;
-      if (!s(x.poblacio)) errors.poblacio = 'buit';
+      const cp = recull ? { valid: true, cp: '' } : dades.validaCP(x.cp);
+      if (!recull) {
+        if (!s(x.adreca)) errors.adreca = 'buit';
+        if (!cp.valid) errors.cp = cp.motiu;
+        if (!s(x.poblacio)) errors.poblacio = 'buit';
+      }
       const net = {
         nom: s(x.nom),
         cognoms: s(x.cognoms),
         email: s(x.email),
         telefon: s(x.telefon),
-        adreca: opcions && opcions.sensAdreca ? '' : s(x.adreca),
+        adreca: recull ? '' : s(x.adreca),
         cp: cp.cp,
-        poblacio: s(x.poblacio),
-        notes: opcions && opcions.sensAdreca ? '' : s(x.notes),
+        poblacio: recull ? '' : s(x.poblacio),
+        notes: s(x.notes),
       };
       return { ok: Object.keys(errors).length === 0, errors, client: net };
     }
@@ -1328,8 +1332,8 @@
         // cobrament queda «pendent» fins que es cobra
         const telefon = origen === 'telefon';
         const recull = telefon && !!x.recull;
-        // Recollida a Sort (rodalies): sense adreça ni notes d'entrega
-        const recollidaSort = !telefon && !!x.enviament && x.enviament.mode === 'recollida' && dades.zonaDeCP(x.client && x.client.cp) === 'rodalies';
+        // Recollida a Sort (la pot triar tothom): sense adreça, codi postal ni població
+        const recollidaSort = !telefon && !!x.enviament && x.enviament.mode === 'recollida' && !!(dades.productes[x.producte || 'lot'] || {}).ocupaPlaces;
         const v = telefon ? validaClientTelefon(x.client, recull) : validaClient(x.client, { sensAdreca: recollidaSort });
         const q = validaQuantitat(x.producte || 'lot', lots);
         if (!q.ok) return q;
