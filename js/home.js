@@ -45,17 +45,17 @@
     const places = o.places;
     const queden = o.lliures;
     // En Lluc, 13/11/2026 (abans «Tanda oberta fins al {data}»). La data és l'últim dia per demanar, no el dia que surt
-    // l'enviament: per això «demana fins al».
-    const oberta = 'Proper enviament: demana fins al ' + C.dataCurta(t.dataLimit);
+    // l'enviament: per això «demana'l fins al» (amb el 'l i «queden» sense «hi», en Lluc, 10/12/2026, feedback de la família).
+    const oberta = 'Proper enviament: demana’l fins al ' + C.dataCurta(t.dataLimit);
 
     // Franja sota el hero (en Lluc, 02/11/2026: «Propera tanda: {data}» es llegia com el dia que arriba la carn)
     el('fr-data').textContent = oberta;
-    el('fr-queden').textContent = queden === 1 ? 'hi queda 1 lot' : `hi queden ${queden} lots`;
+    el('fr-queden').textContent = queden === 1 ? 'queda 1 lot' : `queden ${queden} lots`;
     barra('fr-barra', o);
 
     // La tanda dins de la caixa de compra del lot, com a informació de compra
     el('t-titol').textContent = oberta;
-    el('t-queden').textContent = `${queden === 1 ? 'Hi queda 1 lot' : `Hi queden ${queden} lots`} de ${places}. Si s'omple abans, es tanca abans; si no, surt igualment.`;
+    el('t-queden').textContent = `${queden === 1 ? 'Queda 1 lot' : `Queden ${queden} lots`} de ${places}. Si s'omple abans, es tanca abans; si no, surt igualment.`;
     const pb = el('t-barra');
     pb.setAttribute('aria-valuemax', places);
     pb.setAttribute('aria-valuenow', o.lots);
@@ -65,7 +65,7 @@
 
     // Barra fixa del mòbil
     // Sense número de tanda, com la franja (jutge, 02/11/2026: al comprador no li diu res)
-    el('dm-text').textContent = queden === 1 ? 'Hi queda 1 lot' : `Hi queden ${queden} lots`;
+    el('dm-text').textContent = queden === 1 ? 'Queda 1 lot' : `Queden ${queden} lots`;
 
     // Preguntes
     $$('[data-places]').forEach((p) => {

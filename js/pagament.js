@@ -54,7 +54,7 @@
   }
 
   // La subscripció, si n'hi ha: una línia al resum i a la confirmació
-  const liniaSub = (s, lots) => `Recurrent: ${lots === 1 ? 'un lot' : lots + ' lots'} cada ${s.frequenciaSetmanes} setmanes. ${lots === 1 ? 'El primer el pagues ara' : 'El primer cop els pagues ara'}; els següents te’ls cobrem quan es tanca cada tanda. Ho pots aturar quan vulguis.`;
+  const liniaSub = (s, lots) => `Recurrent: ${lots === 1 ? 'un lot' : lots + ' lots'} ${C.cadaQuan(s.frequenciaSetmanes)}. ${lots === 1 ? 'El primer el pagues ara' : 'El primer cop els pagues ara'}; els següents te’ls cobrem quan es tanca cada tanda. Ho pots aturar quan vulguis.`;
 
   function pintaResum(c) {
     const r = C.resumCompra(c.producte, c.lots, c.client.cp, c.enviament || {});

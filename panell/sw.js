@@ -6,7 +6,7 @@
    Icones amb el logo de Casa Camp (06/11/2026); si es tornen a canviar, pujar VERSIO perquè es tornin a desar. */
 'use strict';
 
-const VERSIO = 'casa-camp-panell-v5'; // v5: fase A de la versió real (enviament per zones, subscripció, avisos; 07/11/2026). v4: paleta «Bosc»
+const VERSIO = 'casa-camp-panell-v6'; // v6: logo nítid i subscripció «cada mes» (10/12/2026). v5: fase A de la versió real (enviament per zones, subscripció, avisos; 07/11/2026). v4: paleta «Bosc»
 const FITXERS = [
   './', './index.html', './moduls.js', './moduls-comu.js', './moduls-diners.js', './moduls-logistica.js', './moduls-clients.js', './pwa.js', './manifest.webmanifest',
   './icones/icona-192.png', './icones/icona-512.png', './icones/icona-maskable-512.png',

@@ -25,8 +25,8 @@
   const el = (id) => document.getElementById(id);
 
   // `mode` ('recollida' | 'casa'): com el vol, res triat d'entrada (es tria abans de cap dada; el pastor, 15/11/2026).
-  // `poble`: si el CP és de diversos pobles. `sub`: la subscripció, apagada d'entrada. `noAvis`: la casella de la P45.
-  const S = { producte: 'lot', lots: 1, mode: null, poble: null, sub: { on: false, freq: D.subscripcio.frequenciaPerDefecte }, noAvis: false, cpAnterior: '' };
+  // `poble`: si el CP és de diversos pobles. `sub`: la subscripció, sense freqüència triada d'entrada. `noAvis`: la casella de la P45.
+  const S = { producte: 'lot', lots: 1, mode: null, poble: null, sub: { on: false, freq: null }, noAvis: false, cpAnterior: '' };
 
   const aPart = () => !D.productes[S.producte].ocupaPlaces;
   const maxLots = () => (S.producte === 'lot' ? M.maxLotsPerComanda('lot') || M.placesPerTanda() : 1);
@@ -171,11 +171,12 @@
     const on = S.sub.on;
     const f = S.sub.freq;
     caixa.classList.toggle('on', on);
-    el('sub-on').checked = on;
-    el('sub-text').textContent = `T’apartem ${S.lots === 1 ? 'un lot' : S.lots + ' lots'} cada ${f} setmanes. ${S.lots === 1 ? 'El primer el pagues ara' : 'El primer cop els pagues ara'}; els següents te’ls cobrem quan es tanca cada tanda. Ho pots aturar quan vulguis.`;
+    const quins = S.lots === 1 ? 'un lot' : S.lots + ' lots';
+    const cobra = `${S.lots === 1 ? 'El primer el pagues ara' : 'El primer cop els pagues ara'}; els següents te’ls cobrem quan es tanca cada tanda. Ho pots aturar quan vulguis.`;
+    el('sub-text').textContent = on ? `T’apartem ${quins} ${C.cadaQuan(f)}. ${cobra}` : `Tria cada quan i t’apartem ${quins} cada vegada. ${cobra}`;
+    repinta(el('sub-freq'), D.subscripcio.frequenciesSetmanes.map((v) => `<label class="pindola"><input type="radio" name="sub-freq" value="${v}"${on && f === v ? ' checked' : ''}>${esc(C.cadaQuan(v, true))}</label>`).join(''));
     el('sub-detall').hidden = !on;
     if (!on) return;
-    repinta(el('sub-freq'), D.subscripcio.frequenciesSetmanes.map((v) => `<label class="pindola"><input type="radio" name="sub-freq" value="${v}"${f === v ? ' checked' : ''}>${v} setmanes</label>`).join(''));
     const r = M.properesEntregues(f, S.lots, 3);
     el('sub-dates').innerHTML = r.ok ? `Les properes tandes es tanquen: <strong>${r.entregues.map((x) => esc(C.dataMini(x.dataLimit))).join(' · ')}</strong>` : '';
   }
@@ -359,15 +360,18 @@
     const r = el('env-tria').querySelector('input[value="recollida"]');
     if (r) r.focus({ focusVisible: true });
   });
-  el('sub-on').addEventListener('change', (e) => {
-    S.sub.on = e.target.checked;
+  el('sub-freq').addEventListener('change', (e) => {
+    if (e.target.name !== 'sub-freq') return;
+    S.sub = { on: true, freq: Number(e.target.value) };
     renderSubscripcio();
     liniaRecurrent(etiquetes());
   });
-  el('sub-freq').addEventListener('change', (e) => {
-    if (e.target.name !== 'sub-freq') return;
-    S.sub.freq = Number(e.target.value);
+  el('sub-treu').addEventListener('click', () => {
+    S.sub = { on: false, freq: null };
     renderSubscripcio();
+    liniaRecurrent(etiquetes());
+    const primera = el('sub-freq').querySelector('input');
+    if (primera) primera.focus({ focusVisible: true });
   });
   el('f-no-avisos').addEventListener('change', (e) => {
     S.noAvis = e.target.checked;
@@ -430,7 +434,7 @@
       S.cpAnterior = String(c.client.cp || '').replace(/\s+/g, '');
       S.mode = c.enviament ? c.enviament.mode : null;
       S.poble = c.enviament ? c.enviament.poble : null;
-      S.sub = { on: !!c.subscripcio, freq: c.subscripcio ? c.subscripcio.frequenciaSetmanes : D.subscripcio.frequenciaPerDefecte };
+      S.sub = { on: !!c.subscripcio, freq: c.subscripcio ? c.subscripcio.frequenciaSetmanes : null };
       S.noAvis = c.avisosTanda === false;
       el('f-no-avisos').checked = S.noAvis;
     }

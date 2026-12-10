@@ -17,6 +17,12 @@
     return d + ' ' + (/^[aeiou]/.test(mes) ? "d'" : 'de ') + mes;
   }
 
+  // Freqüència de la subscripció en setmanes → «cada mes» (o «Cada mes» amb `majuscula`), segons `dades.js`
+  function cadaQuan(setmanes, majuscula) {
+    const t = (D.subscripcio.etiquetes || {})[setmanes] || 'cada ' + setmanes + ' setmanes';
+    return majuscula ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+  }
+
   // «2026-11-29» → «29 nov»; els mesos de tres lletres, per a llistes de dates curtes
   function dataMini(iso) {
     const [, m, d] = String(iso).split('-').map(Number);
@@ -32,7 +38,7 @@
 
   // «1 lot» / «2 lots»
   const lots = (n) => n + (n === 1 ? ' lot' : ' lots');
-  const queden = (n) => (n === 1 ? 'hi queda 1 lot' : 'hi queden ' + n + ' lots');
+  const queden = (n) => (n === 1 ? 'queda 1 lot' : 'queden ' + n + ' lots');
 
   // Text d'un producte tal com es diu en una frase
   function producte(id, quantitat) {
@@ -107,5 +113,5 @@
     },
   };
 
-  window.CasaCamp = { fraseTandaSeguent, MESOS, dataCurta, dataMini, dataHora, lots, queden, producte, diesEntrega, ambPresentacio, desaDades, esc, importLots, importEnviament, importTotal, kg, z2, resumCompra, comandaEnCurs };
+  window.CasaCamp = { fraseTandaSeguent, cadaQuan, MESOS, dataCurta, dataMini, dataHora, lots, queden, producte, diesEntrega, ambPresentacio, desaDades, esc, importLots, importEnviament, importTotal, kg, z2, resumCompra, comandaEnCurs };
 })();

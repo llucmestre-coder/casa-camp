@@ -101,6 +101,11 @@
 .interruptor input:checked~.pal{background:var(--cta)}
 .interruptor input:checked~.pal::after{transform:translateX(20px)}
 .interruptor input:focus-visible~.pal{outline:3px solid var(--accent);outline-offset:3px}
+.sub-cap{display:grid;gap:.1rem;margin:0}
+.sub-cap b{font-size:1rem}
+.sub-cap span{font-size:var(--t-petit);color:var(--text-2)}
+.sub-treu{margin:.5rem 0 0}
+.sub-treu .enllac-boto{font-size:var(--t-petit);font-weight:400;color:var(--text-2)}
 .sub-b .pindoles{margin-top:.8rem}
 .sub-b #sub-freq{display:contents}
 

@@ -1010,7 +1010,7 @@
     const lotLiniaTanda = c.producte === 'lot' ? `es tanca quan arriba a ${pl} lots o, com a molt tard, el ${dataLimit}; si no s’omple, surt igualment` : `es tanca com a molt tard el ${dataLimit}`;
     // Subscripció (variant B, 07/11/2026): la primera comanda en porta les condicions; les renovacions, el recordatori
     const sub = c.subscripcio;
-    const liniaSub = sub ? `Has triat fer-lo recurrent: ${c.lots === 1 ? 'un lot' : c.lots + ' lots'} cada ${sub.frequenciaSetmanes} setmanes. ${c.lots === 1 ? 'El primer l’has pagat ara' : 'El primer cop els has pagat ara'}; els següents te’ls cobrem quan es tanca cada tanda, sense permanència. Per aturar-lo o saltar-te una tanda, fins a la data límit: [ENLLAÇ].` : c.origenSubscripcio ? 'Aquesta comanda és de la teva subscripció. Per saltar-te la propera tanda o aturar-la, fins a la data límit: [ENLLAÇ].' : '';
+    const liniaSub = sub ? `Has triat fer-lo recurrent: ${c.lots === 1 ? 'un lot' : c.lots + ' lots'} ${C.cadaQuan(sub.frequenciaSetmanes)}. ${c.lots === 1 ? 'El primer l’has pagat ara' : 'El primer cop els has pagat ara'}; els següents te’ls cobrem quan es tanca cada tanda, sense permanència. Per aturar-lo o saltar-te una tanda, fins a la data límit: [ENLLAÇ].` : c.origenSubscripcio ? 'Aquesta comanda és de la teva subscripció. Per saltar-te la propera tanda o aturar-la, fins a la data límit: [ENLLAÇ].' : '';
     // P45 (art. 21.2 LSSI): l'avís de tanda nova, amb la baixa (només si el comprador no l'ha refusat)
     const liniaAvis = c.avisosTanda === false ? '' : 'T’avisarem per correu quan obri una tanda nova. Si no vols rebre aquests avisos, [ENLLAÇ DE BAIXA].';
 
@@ -1031,7 +1031,7 @@
             'Comanda',
             `${prod}: ${C.importLots(c.producte, c.lots)}`,
             ...(aPart ? [] : [`Enviament: ${env} (${tipus})`]),
-            ...(sub ? [`Subscripció: cada ${sub.frequenciaSetmanes} setmanes, sense permanència`] : []),
+            ...(sub ? [`Subscripció: ${C.cadaQuan(sub.frequenciaSetmanes)}, sense permanència`] : []),
             `Total pagat: ${total}`,
             '',
             aPart ? 'Va a part, sense tanda. Truca-li per quedar el dia.' : `Tanda ${t.numero}: ara té ${t.ocupats} ${de(t.places)} lots. Data límit: ${dataLimit}.`,

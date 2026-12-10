@@ -25,7 +25,7 @@
 <div class="cp-marc">
   <aside class="cp-resum" aria-label="Resum de la comanda">
     <div class="cp-columna cp-fix">
-      <a class="cp-torna" id="cp-torna" href="index.html#lot"><span aria-hidden="true">←</span><img src="assets/logo-blanc.webp" alt="" width="208" height="208"><span>Casa Camp</span></a>
+      <a class="cp-torna" id="cp-torna" href="index.html#lot"><span aria-hidden="true">←</span><img src="assets/logo-blanc.webp" alt="" width="300" height="300"><span>Casa Camp</span></a>
       <div class="cp-producte">
         <img class="cp-foto" id="r-foto" src="assets/fotos/lot-840.webp" alt="" width="840" height="571">
         <p class="cp-nom" id="r-nom">Lot de vedella de 5 kg</p>
@@ -57,12 +57,14 @@
           <p class="q-max" id="q-max" hidden></p>
           <p class="linia-tanda" id="q-tanda" aria-live="polite"></p>
           <p class="q-canvi" id="q-canvi" hidden><button type="button" class="enllac-boto" id="q-canvi-boto">Prefereixes un lot de 5&nbsp;kg?</button></p>
-          <!-- Subscripció (variant B del prototip, 07/11/2026): només per al lot; apagada d'entrada. Ho pinta js/compra.js -->
+          <!-- Subscripció: només per al lot. Les tres freqüències es veuen d'entrada i cap no és triada; triar-ne una la
+               fa recurrent i «Només aquest cop» ho desfà (en Lluc, 10/12/2026: substitueix l'interruptor). Ho pinta js/compra.js -->
           <div class="sub-b" id="sub-b" hidden>
-            <label class="interruptor" for="sub-on"><span class="tx"><b>Fes-lo recurrent</b><span id="sub-text"></span></span><input type="checkbox" id="sub-on" role="switch"><span class="pal" aria-hidden="true"></span></label>
+            <p class="sub-cap"><b>Fes-lo recurrent</b><span id="sub-text"></span></p>
+            <fieldset class="pindoles"><legend class="sr-nomes">Cada quan</legend><span id="sub-freq"></span></fieldset>
             <div id="sub-detall" hidden>
-              <fieldset class="pindoles"><legend class="sr-nomes">Cada quantes setmanes</legend><span id="sub-freq"></span></fieldset>
               <p class="nota" id="sub-dates" aria-live="polite"></p>
+              <p class="sub-treu"><button type="button" class="enllac-boto" id="sub-treu">Només aquest cop</button></p>
             </div>
           </div>
         </section>

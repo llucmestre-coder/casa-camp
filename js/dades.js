@@ -135,6 +135,9 @@
         activaPerDefecte: true,
         frequenciesSetmanes: [2, 4, 8],
         frequenciaPerDefecte: 2,
+        // Com es diu cada freqüència a la web i als correus (en Lluc, 10/12/2026, després del feedback de la família:
+        // «1, 2 mesos»). A la compra, les tres opcions es veuen d'entrada i cap no és triada.
+        etiquetes: { 2: 'cada 2 setmanes', 4: 'cada mes', 8: 'cada 2 mesos' },
       },
 
       // Els correus es desen amb un identificador de plantilla i les dades; el text és a PLA-COPY.md.
