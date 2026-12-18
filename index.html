@@ -20,7 +20,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "name": "Casa Camp", "telephone": "+34646455128", "address": { "@type": "PostalAddress", "addressLocality": "Llessui", "addressRegion": "Lleida", "addressCountry": "ES" } },
+    { "@type": "Organization", "name": "Casa Camp", "foundingDate": "1519", "telephone": "+34646455128", "address": { "@type": "PostalAddress", "addressLocality": "Llessui", "addressRegion": "Lleida", "addressCountry": "ES" } },
     { "@type": "Product", "name": "Lot de vedella de 5 kg", "description": "Sis talls de vedella en un lot de 5 kg que s'envia refrigerat, per tandes.", "brand": { "@type": "Brand", "name": "Casa Camp" }, "offers": { "@type": "Offer", "price": "108.90", "priceCurrency": "EUR" } }
   ]
 }
@@ -53,13 +53,21 @@
 </div>
 
 <section class="qui" id="qui" aria-labelledby="qui-titol">
-  <h2 id="qui-titol">Com criem les vedelles</h2>
-  <!-- FOTO REAL PENDENT: la finca o les vaques a la pastura (stock d'Unsplash, AJ Alao; veure PLA-eines/stock/FONTS.md) -->
+  <h2 id="qui-titol">Qui som</h2>
+  <!-- FOTO REAL PENDENT: la finca o les vaques a la pastura (stock d'Unsplash, AJ Alao; veure PLA-eines/stock/FONTS.md). Les fotos de l'Eloi (16/12/2026) són a PLA-eines/fotos-eloi/: falta que triï quines i on -->
   <figure class="qs-foto"><img src="assets/fotos/qui.webp" alt="Vaques pasturant en un prat amb cims al fons" width="1400" height="933" loading="lazy"></figure>
   <div class="qs-text">
-    <!-- Llessui: text de mostra (en Lluc, 07/11/2026), pendent del client -->
-    <p>Som a Llessui, al Pallars Sobirà. Les nostres vedelles viuen a la pastura i mengen farratges naturals, ensitjat de raigràs i ordi de cultius ecològics. Des que neixen ens fixem que prenguin bé el calostre, i no els donem antibiòtics preventius ni pinsos industrials.</p>
-    <p>Fins ara veníem la carn a les carnisseries. Ara te l'enviem a tu, sense intermediaris.</p>
+    <!-- Text del client (l'Eloi, 18/12/2026), tal com el va escriure -->
+    <p class="qs-lema">Una història familiar des de 1519</p>
+    <p>Casa Camp és una casa de Llessui, al cor del Pallars Sobirà, amb una història que es remunta a l'any 1519.</p>
+    <p>Generació rere generació, la nostra família ha mantingut viu l'ofici de ramader, dedicant la vida a la cria del bestiar, a la cura de les pastures i a la conservació del territori que ens envolta.</p>
+    <p>Som una família arrelada a la muntanya, que ha après a treballar al ritme de les estacions i a valorar allò que la terra ens ofereix. Una feina que sovint queda amagada darrere de cada producte, però que forma part de la nostra història i de la nostra manera de viure.</p>
+    <p class="qs-pas">Ara volem fer un pas més.</p>
+    <p>Després de tants anys de dedicació, volem donar valor a la feina de totes les generacions que ens han precedit i fer arribar directament a les vostres cases el fruit del nostre treball.</p>
+    <p>Volem compartir amb vosaltres la nostra manera de criar, d'alimentar i de cuidar els animals. Volem que conegueu d'on ve la carn que mengeu i la història que hi ha darrere de cada peça.</p>
+    <p>No volem perdre les arrels, sinó fer-les arribar més lluny.</p>
+    <p>Som Casa Camp. Una família, una casa amb història i una manera de fer que volem continuar compartint amb vosaltres.</p>
+    <p class="qs-signa">De Llessui a casa vostra, amb tota la nostra estima.</p>
   </div>
 </section>
 
@@ -78,14 +86,14 @@
       <!-- Peces: les pinta js/home.js des de js/dades.js (peces). Aquest és el text de reserva, el mateix. -->
       <ul class="l-llista" id="l-llista">
         <li><span>Picada</span><span>1&nbsp;kg</span></li>
-        <li><span>Hamburguesa</span><span>1&nbsp;kg</span></li>
+        <li><span>Hamburguesa <small class="l-detall">de 120, 150 o 180&nbsp;g</small></span><span>1&nbsp;kg</span></li>
         <li><span>Entrecot</span><span>1&nbsp;kg</span></li>
-        <li><span>Filet</span><span>0,89&nbsp;kg</span></li>
+        <li><span>Bistec</span><span>0,89&nbsp;kg</span></li>
         <li><span>Xurrasco</span><span>0,7&nbsp;kg</span></li>
         <li><span>Estofat</span><span>0,51&nbsp;kg</span></li>
       </ul>
-      <!-- PENDENT: quant pot variar el pes total del lot (pregunta 2 del pastor) -->
-      <p class="l-nota">Pesos aproximats: cada vedella és diferent. El preu del lot és fix, amb l'IVA inclòs, i el preu per kg és sobre 5&nbsp;kg.</p>
+      <!-- Pes del lot: entre 5 i 6 kg (l'Eloi, 18/12/2026) -->
+      <p class="l-nota">Cada lot pesa entre 5 i 6&nbsp;kg: cada vedella és diferent. El preu del lot és fix, amb l'IVA inclòs, i el preu per kg és sobre 5&nbsp;kg.</p>
     </div>
     <div class="l-caixa">
       <p class="l-preu"><strong id="l-preu">108,90 €</strong><span id="l-preu-kg">21,78 €/kg</span></p>

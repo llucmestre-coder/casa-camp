@@ -38,12 +38,13 @@
         etiquetaPerKgMostra: '000 €/kg',
       },
 
-      // Peces reals del lot (en Lluc, 01/11/2026): ja no són de mostra. Els dos bistecs (530 + 360 g) són un sol
-      // filet (en Lluc, 01/11/2026, nit).
+      // Peces reals del lot (en Lluc, 01/11/2026): ja no són de mostra. Els dos bistecs (530 + 360 g) van junts amb
+      // el nom «Bistec» (l'Eloi, 18/12/2026; abans «Filet»). `detall` (opcional) surt al costat del nom, més petit.
+      // El lot pesa entre 5 i 6 kg (l'Eloi, 18/12/2026): les peces sumen 5,1 kg i no cal quadrar-les a 5.
       peces: [
         { id: 'picada', nom: 'Picada', grams: 1000 },
-        { id: 'hamburguesa', nom: 'Hamburguesa', grams: 1000 },
-        { id: 'filet', nom: 'Filet', grams: 890 },
+        { id: 'hamburguesa', nom: 'Hamburguesa', detall: 'de 120, 150 o 180 g', grams: 1000 },
+        { id: 'bistec', nom: 'Bistec', grams: 890 },
         { id: 'estofat', nom: 'Estofat', grams: 510 },
         { id: 'xurrasco', nom: 'Xurrasco', grams: 700 },
         { id: 'entrecot', nom: 'Entrecot', grams: 1000 },

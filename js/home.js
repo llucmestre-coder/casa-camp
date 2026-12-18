@@ -26,7 +26,7 @@
     ['mitja-canal', 'canal'].forEach((id) => {
       el('c-preu-kg-' + id).textContent = D.preuPerKgCanal(id);
     });
-    el('l-llista').innerHTML = D.peces.map((p) => `<li><span>${C.esc(p.nom)}</span><span>${kgPeça(p.grams)}</span></li>`).join('');
+    el('l-llista').innerHTML = D.peces.map((p) => `<li><span>${C.esc(p.nom)}${p.detall ? ` <small class="l-detall">${C.esc(p.detall).replace(/ g$/, '&nbsp;g')}</small>` : ''}</span><span>${kgPeça(p.grams)}</span></li>`).join('');
   }
 
   // La fitxa ja no porta selector de quantitat (en Lluc, 13/11/2026): els lots es trien a la pàgina de compra

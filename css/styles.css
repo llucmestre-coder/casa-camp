@@ -119,6 +119,9 @@ h2{font-weight:var(--pes-titol);font-size:var(--t-h2);line-height:1.08;margin:0}
 .qs-text{grid-area:text;align-self:start}
 .qs-text p{margin:0 0 .9rem;max-width:36rem}
 .qs-text p:last-child{margin-bottom:0}
+.qs-lema{font-weight:700;font-size:1.15em}
+.qs-pas{font-weight:700}
+.qs-signa{font-style:italic}
 
 /* ---------- El lot: fitxa de compra C «Mostrador» (foto | nom i peces | caixa de compra; PLA.md §«Fitxa de compra del lot»).
    La tanda és informació de compra dins de la caixa, sota el botó. Al mòbil: foto, nom, caixa i peces ---------- */
@@ -133,6 +136,8 @@ h2{font-weight:var(--pes-titol);font-size:var(--t-h2);line-height:1.08;margin:0}
 .l-llista li:first-child{border-top:2px solid var(--text)}
 .l-llista li span:first-child{font-weight:700}
 .l-llista li span:last-child{color:var(--text-2)}
+.l-llista li span:last-child{white-space:nowrap}
+.l-detall{display:block;font-weight:400;font-size:.8em;color:var(--text-2)}
 .l-nota{font-size:var(--t-petit);color:var(--text-2);margin:.55rem 0 0}
 
 /* Caixa de compra: preu, quantitat i botó, la tanda i l'entrega */
