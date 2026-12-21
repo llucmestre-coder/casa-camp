@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 /* Capçalera fixa (en Lluc, 07/11/2026): sobre el hero és transparent; en sortir-ne pren el verd fosc i s'aprima
    (classe .solida, la posa js/home.js). Les seccions amb ancoratge deixen lloc a sota (scroll-margin-top). */
 .cap{position:fixed;inset:0 0 auto;z-index:16;display:flex;align-items:center;justify-content:space-between;padding:12px var(--x);transition:background-color .25s ease,padding .25s ease,box-shadow .25s ease}
-.cap img{width:96px;height:96px;transition:width .25s ease,height .25s ease}
+.cap img{width:120px;height:120px;transition:width .25s ease,height .25s ease}
 .cap.solida{padding-block:6px;background:var(--fosc);box-shadow:0 2px 12px rgba(15,31,23,.18)}
 .cap.solida img{width:56px;height:56px}
 section[id],[id^="faq-"]{scroll-margin-top:72px}
@@ -287,7 +287,7 @@ section.lot{scroll-margin-top:16px}
 .peu p{margin:0 0 .4rem}
 .peu a{color:var(--sobre-fosc)}
 .peu strong{display:block;margin-bottom:.4rem;color:var(--sobre-fosc);font:var(--pes-titol) 1.25rem/1.1 var(--f-titol);letter-spacing:var(--track)}
-.peu-logo{display:block;width:150px;height:150px}
+.peu-logo{display:block;width:180px;height:180px}
 .peu-lema{font:italic var(--pes-sub) 1.15rem/1.3 var(--f-titol);color:var(--sobre-fosc)}
 .peu-legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:.92rem}
 
@@ -307,7 +307,7 @@ section.lot{scroll-margin-top:16px}
    46rem centrada) */
 body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .pagina-cap{padding:12px var(--x-pag);background:var(--fosc)}
-.pagina-cap img{width:52px;height:52px}
+.pagina-cap img{width:60px;height:60px}
 .pagina-cos{flex:1 0 auto;width:100%;max-width:46rem;margin-inline:auto;padding:var(--seccio-y) var(--marge-x)}
 .pagina-cos>*{margin-block:0}
 .pagina-cos>*+*{margin-top:1rem}
@@ -347,7 +347,10 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
 @media (max-width:860px){
   /* Amb el logo més gran (10/12/2026) la capçalera fixa tapava el títol del lot en arribar-hi amb «Demana» */
   section.lot{scroll-margin-top:44px}
-  .hero::after{background:linear-gradient(180deg,rgba(15,31,23,.5) 0,rgba(15,31,23,.64) 14%,rgba(15,31,23,.72) 76%,rgba(15,31,23,.3) 96%)}
+  /* Cim i ramat a la vista (Eloi, 21/12/2026): text a baix i la part de dalt, més clara */
+  .hero{align-items:end}
+  .hero-text{padding-bottom:44px}
+  .hero::after{background:linear-gradient(180deg,rgba(15,31,23,.42) 0,rgba(15,31,23,.16) 22%,rgba(15,31,23,.2) 50%,rgba(15,31,23,.7) 68%,rgba(15,31,23,.74) 92%,rgba(15,31,23,.5) 100%)}
   .qui{grid-template-columns:minmax(0,1fr);grid-template-areas:"titol" "text" "foto"}
   /* Fitxes del lot i de les canals al mòbil (en Lluc, 07/11/2026): foto a l'esquerra i peces a la dreta, tot més
      compacte perquè no calgui tant scroll. Abans: foto a tota l'amplada i 1.367 px de secció. */
@@ -399,7 +402,7 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
   .peu-simple{padding-bottom:24px}
 }
 @media (max-width:600px){
-  .cap img{width:76px;height:76px}
+  .cap img{width:92px;height:92px}
   .cap.solida img{width:52px;height:52px}
   .franja .barra{width:150px}
   .segell ul{grid-template-columns:minmax(0,1fr)}

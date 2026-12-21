@@ -88,8 +88,8 @@
       //  2. `catalunya`: la resta de CP que comencen per 08, 17, 25 o 43: preu fix per caixa (cost = caixes × preu).
       //     `lotsPerCaixa` és de mostra, pendent del pastor.
       //  3. Fora de Catalunya: no s'hi envia (el full proposa recollir-lo a Sort o trucar).
-      // Les xifres `mostra` ensenyen `etiquetaMostra` (`00 €`), sigui quin sigui el valor intern. El nom del
-      // transportista no surt mai a la web pública.
+      // Les xifres `mostra` ensenyen `etiquetaMostra` (`00 €`), sigui quin sigui el valor intern. El transportista,
+      // SEUR, surt a la web pública (en Lluc, 21/12/2026).
       enviament: {
         rodalies: {
           recollida: { nom: 'Sort', lloc: 'Cooperativa del Pallars, carrer del Doctor Carles Pol i Aleu, 28', horari: 'De dilluns a divendres, de 9 a 14 h i de 16 a 19 h; dissabtes, de 9 a 13 h' },
@@ -242,7 +242,7 @@
     //  - rodalies: sense `mode` no hi ha cost (`cal: 'mode'`); 'casa' = preu del poble i `lliurament: 'repartiment-propi'`
     //    (`gratis` si el preu és 0); si el CP és de diversos pobles i no se'n dóna cap, `cal: 'poble'`.
     //  - catalunya: caixes = ceil(lots / lotsPerCaixa); import = caixes × preu per caixa; `lliurament: 'transportista'`
-    //    (el nom del transportista no surt mai a la web).
+    //    (SEUR; surt a la web pública des del 21/12/2026).
     //  - fora: `enviable: false`, sense cost (`lliurament: null`).
     // `complet` = hi ha un cost definitiu (el full ja pot continuar). `gratis` mana sobre `import`; `etiqueta` és el text
     // d'import per a la vista (null si és gratis, si no és complet o si el CP no és vàlid). `mostra` = xifra de mostra.
