@@ -197,7 +197,7 @@ section.lot{scroll-margin-top:16px}
 .pr-foto figcaption{padding-top:.5rem;font-weight:700;line-height:1.3}
 .pr-foto small{font-weight:400;font-size:.88em;color:var(--text-2)}
 
-/* ---------- Porta a «La granja» (home): la foto del poble a tota l'amplada, amb el vel del hero ---------- */
+/* ---------- Porta a «La nostra ramaderia» (home): la foto del poble a tota l'amplada, amb el vel del hero ---------- */
 .porta{position:relative;display:grid;align-items:end;min-height:clamp(340px,38vw,540px);overflow:hidden;background:var(--fosc);color:var(--sobre-fosc)}
 .porta-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%}
 .porta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,31,23,.82) 0,rgba(15,31,23,.68) 42%,rgba(15,31,23,.12) 76%,rgba(15,31,23,0) 100%)}
@@ -208,7 +208,7 @@ section.lot{scroll-margin-top:16px}
 .porta .boto:active{background:var(--oliva-200)}
 .porta :focus-visible,.g-cap :focus-visible{outline-color:var(--sobre-fosc)}
 
-/* ---------- La granja (granja.html, 19/12/2026) ----------
+/* ---------- La nostra ramaderia (ramaderia.html, abans granja.html; 19/12/2026) ----------
    Text sempre a l'esquerra i, a la dreta, la foto que ensenya el que diu el paràgraf del costat. Cada secció és
    independent (no depèn de cap contenidor): es pot passar a la portada tal com és. */
 .g-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;padding:calc(68px + clamp(20px,3vw,40px)) var(--x) clamp(16px,2vw,26px);background:var(--fosc);color:var(--sobre-fosc)}

@@ -91,7 +91,7 @@ canvia les dues. La del lot en té tres: `lot.webp`, `lot-840.webp` (la compra) 
 | Pàgina | Què és |
 |---|---|
 | `index.html` | La home: qui som, el lot, els productes, les canals, la porta a «La granja», el segell ecològic i les preguntes. El botó «Demana el teu lot» de la fitxa porta a la pàgina de compra. |
-| `granja.html` | On som, la cria i l'engreix, l'alimentació, la raça i l'elaboració. Cada apartat és un bloc independent. |
+| `ramaderia.html` | On som, la cria i l'engreix, l'alimentació, la raça i l'elaboració. Cada apartat és un bloc independent. |
 | `panell/` | El panell del pastor: tandes, comandes, transport, correus i configuració. Només s'obre amb el mode de presentació. |
 | `avis-legal.html`, `privacitat.html`, `galetes.html` | Esquelets legals. Falten les dades del titular (raó social, NIF i adreça) i quatre dades més que es marquen `[PENDENT]`. |
 | `404.html` | Pàgina d'error. |
