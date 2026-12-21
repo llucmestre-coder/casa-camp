@@ -32,6 +32,7 @@
       // `preuMostra` torna a ser true, la vista ensenya `etiquetaMostra`. El lot es diu «lot de 5 kg» (`kg`): el €/kg es calcula sobre 5 kg i els kg reals només van a la factura (`pesLot()` suma les peces: 5,1 kg).
       lot: {
         kg: 5,
+        kgMax: 6, // cada lot pesa entre `kg` i `kgMax`: el text surt de `pesText()`
         preu: 108.9,
         preuMostra: false,
         etiquetaMostra: '000 €',
@@ -39,12 +40,15 @@
       },
 
       // Peces reals del lot (en Lluc, 01/11/2026): ja no són de mostra. Els dos bistecs (530 + 360 g) van junts amb
-      // el nom «Bistec» (l'Eloi, 18/12/2026; abans «Filet»). `detall` (opcional) surt al costat del nom, més petit.
+      // el nom «Bistec de primera i de segona» (l'Eloi, 19/12/2026). `detall` (opcional) surt sota el nom, més petit.
       // El lot pesa entre 5 i 6 kg (l'Eloi, 18/12/2026): les peces sumen 5,1 kg i no cal quadrar-les a 5.
       peces: [
         { id: 'picada', nom: 'Picada', grams: 1000 },
-        { id: 'hamburguesa', nom: 'Hamburguesa', detall: 'de 120, 150 o 180 g', grams: 1000 },
-        { id: 'bistec', nom: 'Bistec', grams: 890 },
+        { id: 'hamburguesa', nom: 'Hamburguesa', detall: 'de 120 o 150 g', grams: 1000 },
+        { id: 'bistec', nom: 'Bistec de primera i de segona', grams: 890 },
+        // PENDENT (l'Eloi): els grams de cada un. Quan els digui, treure la línia de dalt i activar aquestes dues:
+        // { id: 'bistec-primera', nom: 'Bistec de primera', grams: 0 },
+        // { id: 'bistec-segona', nom: 'Bistec de segona', grams: 0 },
         { id: 'estofat', nom: 'Estofat', grams: 510 },
         { id: 'xurrasco', nom: 'Xurrasco', grams: 700 },
         { id: 'entrecot', nom: 'Entrecot', grams: 1000 },
@@ -324,6 +328,9 @@
       const total = Number(quantitat) * p.preu;
       return { import: total, etiqueta: p.preuMostra ? p.etiquetaMostra : d.formatEuros(total), mostra: !!p.preuMostra };
     };
+
+    // Pes que es diu al comprador per a n lots («entre 5 i 6 kg»): mai un pes exacte, perquè cada vedella és diferent.
+    d.pesText = (n) => `entre ${n * d.lot.kg} i ${n * d.lot.kgMax} kg`;
 
     // Pes del lot: el nominal («lot de 5 kg») i el que sumen les peces (5,1 kg).
     d.pesLot = function () {

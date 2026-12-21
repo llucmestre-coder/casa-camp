@@ -128,7 +128,7 @@ body.cp{background:var(--superficie)}
 .cp-torna{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700;text-decoration:none}
 .cp-torna img{width:40px;height:40px}
 @media (hover:hover){.cp-torna:hover span:last-child{text-decoration:underline}}
-.cp-foto{width:100%;aspect-ratio:1400/951;object-fit:cover;margin:1.75rem 0 0;border-radius:4px;background:var(--oliva-700)}
+.cp-foto{width:100%;aspect-ratio:3/2;object-fit:cover;margin:1.75rem 0 0;border-radius:4px;background:var(--oliva-700)}
 .cp-nom{margin:1.4rem 0 0;font:var(--pes-titol) var(--t-h3)/1.15 var(--f-titol);letter-spacing:var(--track)}
 .cp-xifres{display:grid;gap:.4rem;margin:1rem 0 0}
 .cp-xifres div{display:flex;justify-content:space-between;gap:1rem}

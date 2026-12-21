@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/fotos/hero-mobil.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/moviment.css">
 <script type="application/ld+json">
@@ -21,7 +22,7 @@
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", "name": "Casa Camp", "foundingDate": "1519", "telephone": "+34646455128", "address": { "@type": "PostalAddress", "addressLocality": "Llessui", "addressRegion": "Lleida", "addressCountry": "ES" } },
-    { "@type": "Product", "name": "Lot de vedella de 5 kg", "description": "Sis talls de vedella en un lot de 5 kg que s'envia refrigerat, per tandes.", "brand": { "@type": "Brand", "name": "Casa Camp" }, "offers": { "@type": "Offer", "price": "108.90", "priceCurrency": "EUR" } }
+    { "@type": "Product", "name": "Lot de vedella de 5 kg", "description": "Una selecció de talls de vedella en un lot de 5 kg, envasats al buit, que s'envia refrigerat, per tandes.", "brand": { "@type": "Brand", "name": "Casa Camp" }, "offers": { "@type": "Offer", "price": "108.90", "priceCurrency": "EUR" } }
   ]
 }
 </script>
@@ -29,15 +30,18 @@
 <body>
 <header class="cap">
   <a href="./"><img src="assets/logo-blanc.webp" alt="Casa Camp" width="300" height="300"></a>
-  <a class="boto" href="#lot">Demana</a>
+  <nav class="cap-nav" aria-label="Principal">
+    <a class="cap-enllac" href="granja.html">La granja</a>
+    <a class="boto" href="#lot">Demana</a>
+  </nav>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="hero-titol">
-  <!-- FOTO PROVISIONAL (B, triada per en Lluc el 02/11/2026): prats de muntanya sota un cim. Exportada amb PLA-eines/fotos-hero/exporta-hero-b.py: retall vertical per a pantalles verticals -->
+  <!-- Foto de l'Eloi (19/12/2026), amb retall vertical per a pantalles verticals -->
   <picture>
-    <source media="(max-aspect-ratio: 4/5)" srcset="assets/fotos/hero-mobil.webp" width="720" height="1199">
-    <img class="hero-foto" src="assets/fotos/hero.webp" srcset="assets/fotos/hero-1600.webp 1600w, assets/fotos/hero.webp 2048w" sizes="100vw" alt="Prats de muntanya sota un cim rocós" width="2048" height="1536" fetchpriority="high">
+    <source media="(max-aspect-ratio: 4/5)" srcset="assets/fotos/hero-mobil.webp" width="600" height="1000">
+    <img class="hero-foto" src="assets/fotos/hero.webp" srcset="assets/fotos/hero-1600.webp 1600w, assets/fotos/hero.webp 2048w" sizes="100vw" alt="Vaques pasturant en un prat sota un cim amb neu" width="2048" height="1365" fetchpriority="high">
   </picture>
   <div class="hero-text">
     <h1 id="hero-titol">Vedella ecològica de Casa Camp, del camp a casa teva</h1>
@@ -54,20 +58,14 @@
 
 <section class="qui" id="qui" aria-labelledby="qui-titol">
   <h2 id="qui-titol">Qui som</h2>
-  <!-- FOTO REAL PENDENT: la finca o les vaques a la pastura (stock d'Unsplash, AJ Alao; veure PLA-eines/stock/FONTS.md). Les fotos de l'Eloi (16/12/2026) són a PLA-eines/fotos-eloi/: falta que triï quines i on -->
-  <figure class="qs-foto"><img src="assets/fotos/qui.webp" alt="Vaques pasturant en un prat amb cims al fons" width="1400" height="933" loading="lazy"></figure>
+  <figure class="qs-foto"><img src="assets/fotos/qui.webp" srcset="assets/fotos/qui-petita.webp 700w, assets/fotos/qui.webp 1400w" sizes="(max-width: 860px) 92vw, 580px" alt="L'Eloi en un prat de muntanya, amb les vaques pasturant al darrere" width="1400" height="933" loading="lazy"></figure>
   <div class="qs-text">
-    <!-- Text del client (l'Eloi, 18/12/2026), tal com el va escriure -->
-    <p class="qs-lema">Una història familiar des de 1519</p>
-    <p>Casa Camp és una casa de Llessui, al cor del Pallars Sobirà, amb una història que es remunta a l'any 1519.</p>
-    <p>Generació rere generació, la nostra família ha mantingut viu l'ofici de ramader, dedicant la vida a la cria del bestiar, a la cura de les pastures i a la conservació del territori que ens envolta.</p>
-    <p>Som una família arrelada a la muntanya, que ha après a treballar al ritme de les estacions i a valorar allò que la terra ens ofereix. Una feina que sovint queda amagada darrere de cada producte, però que forma part de la nostra història i de la nostra manera de viure.</p>
-    <p class="qs-pas">Ara volem fer un pas més.</p>
-    <p>Després de tants anys de dedicació, volem donar valor a la feina de totes les generacions que ens han precedit i fer arribar directament a les vostres cases el fruit del nostre treball.</p>
-    <p>Volem compartir amb vosaltres la nostra manera de criar, d'alimentar i de cuidar els animals. Volem que conegueu d'on ve la carn que mengeu i la història que hi ha darrere de cada peça.</p>
-    <p>No volem perdre les arrels, sinó fer-les arribar més lluny.</p>
-    <p>Som Casa Camp. Una família, una casa amb història i una manera de fer que volem continuar compartint amb vosaltres.</p>
-    <p class="qs-signa">De Llessui a casa vostra, amb tota la nostra estima.</p>
+    <!-- Text de l'Eloi (19/12/2026), tal com el va escriure -->
+    <p>Soc l'Eloi Isus, de Casa Camp de Llessui, una família que, generació rere generació, s'ha dedicat a l'agricultura i la ramaderia. Les primeres referències documentades de casa nostra es remunten a l'any 1519. Més de cinc segles d'història vinculada a la terra, als animals i a la muntanya.</p>
+    <p>Avui dono continuïtat a aquesta activitat amb el suport de tota la família i, especialment, del meu pare, que m'ha transmès els coneixements i l'experiència de tota una vida dedicada a la ramaderia.</p>
+    <p>Des de l'any 2006 apostem per la ramaderia ecològica, una manera de treballar coherent amb els valors que ens defineixen: el respecte pels animals i el seu benestar, la cura del territori i el compromís amb les persones que consumeixen la nostra carn.</p>
+    <p>El projecte de venda directa neix de la voluntat de posar en valor l'esforç i la dedicació que hi ha darrere de la nostra feina, sense intermediaris. Però, sobretot, de la il·lusió de fer arribar la carn dels animals que creixen a les nostres pastures a la mateixa gent del territori i a totes aquelles persones que vulguin gaudir-ne.</p>
+    <p>Volem continuar vivint i treballant al lloc on hem crescut, donant continuïtat a l'ofici que ens han transmès i contribuint a mantenir viu el nostre territori.</p>
   </div>
 </section>
 
@@ -75,20 +73,23 @@
   <!-- Fitxa de compra (variant C «Mostrador», en Lluc 02/11/2026; PLA.md §«Fitxa de compra del lot»): foto | una sola columna amb nom, peces, preu, botó i tanda (en Lluc, 13/11/2026). Els lots es trien a compra.html -->
   <div class="lot-graella">
     <figure class="l-foto">
-      <!-- FOTO REAL PENDENT: el lot obert, amb les sis peces (stock d'Unsplash, Sergey Kotenev: no concorda del tot amb les peces del lot; veure PLA-eines/stock/FONTS.md) -->
-      <img src="assets/fotos/lot.webp" alt="Peces de carn crua sobre un fons clar" width="1400" height="951" loading="lazy">
+      <!-- Al mòbil la columna és estreta: el mateix conjunt, fotografiat en vertical -->
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/fotos/lot-mobil.webp" width="480" height="720">
+        <img src="assets/fotos/lot.webp" srcset="assets/fotos/lot-840.webp 840w, assets/fotos/lot.webp 1400w" sizes="745px" alt="Els talls del lot sobre fustes i pissarra: entrecot, xurrasco, bistecs, hamburguesa, carn picada i daus per estofar" width="1400" height="933" loading="lazy">
+      </picture>
     </figure>
     <div class="l-cap">
       <h2 id="lot-titol">Lot de vedella de 5&nbsp;kg</h2>
-      <p>Sis talls de les nostres vedelles, per fer a la planxa i per guisar.</p>
+      <p>Talls per a la planxa i per guisar, envasats al buit.</p>
     </div>
     <div class="l-peces">
       <!-- Peces: les pinta js/home.js des de js/dades.js (peces). Aquest és el text de reserva, el mateix. -->
       <ul class="l-llista" id="l-llista">
         <li><span>Picada</span><span>1&nbsp;kg</span></li>
-        <li><span>Hamburguesa <small class="l-detall">de 120, 150 o 180&nbsp;g</small></span><span>1&nbsp;kg</span></li>
+        <li><span>Hamburguesa <small class="l-detall">de 120 o 150&nbsp;g</small></span><span>1&nbsp;kg</span></li>
         <li><span>Entrecot</span><span>1&nbsp;kg</span></li>
-        <li><span>Bistec</span><span>0,89&nbsp;kg</span></li>
+        <li><span>Bistec de primera i de segona</span><span>0,89&nbsp;kg</span></li>
         <li><span>Xurrasco</span><span>0,7&nbsp;kg</span></li>
         <li><span>Estofat</span><span>0,51&nbsp;kg</span></li>
       </ul>
@@ -115,6 +116,25 @@
   </div>
 </section>
 
+<section class="productes" id="productes" aria-labelledby="productes-titol">
+  <!-- Text i fotos de l'Eloi (19/12/2026). Les canals tenen la seva secció, a sota -->
+  <h2 id="productes-titol">Els nostres productes</h2>
+  <div class="pr-text">
+    <p>Carn de vedella ecològica de producció pròpia, criada a les muntanyes del Pallars Sobirà i comercialitzada directament des de Casa Camp, sense intermediaris.</p>
+    <p>Actualment oferim lots de 5&nbsp;kg de carn fresca, amb una selecció variada de talls i elaborats de vedella, pensats per gaudir de les diferents possibilitats culinàries de la nostra carn.</p>
+    <p>Tots els productes es presenten envasats al buit, en racions individuals o petites quantitats, per facilitar-ne la conservació i el consum quotidià.</p>
+  </div>
+  <ul class="pr-talls">
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-entrecot.webp" srcset="assets/fotos/tall-entrecot-petita.webp 700w, assets/fotos/tall-entrecot.webp 1300w" sizes="(max-width: 860px) 92vw, 590px" alt="Dos entrecots amb os" width="1300" height="867" loading="lazy"></div><figcaption>Entrecots</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-xurrasco.webp" srcset="assets/fotos/tall-xurrasco-petita.webp 400w, assets/fotos/tall-xurrasco.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Tires de xurrasco sobre pissarra" width="760" height="507" loading="lazy"></div><figcaption>Xurrasco</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-bistec-primera.webp" srcset="assets/fotos/tall-bistec-primera-petita.webp 400w, assets/fotos/tall-bistec-primera.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Un bistec de primera, magre i sencer" width="760" height="507" loading="lazy"></div><figcaption>Bistec de primera</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-bistec-segona.webp" srcset="assets/fotos/tall-bistec-segona-petita.webp 400w, assets/fotos/tall-bistec-segona.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Dos bistecs de segona sobre una fusta" width="760" height="507" loading="lazy"></div><figcaption>Bistec de segona</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-estofat.webp" srcset="assets/fotos/tall-estofat-petita.webp 400w, assets/fotos/tall-estofat.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Daus de vedella per estofar" width="760" height="507" loading="lazy"></div><figcaption>Carn d'estofat</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-picada.webp" srcset="assets/fotos/tall-picada-petita.webp 400w, assets/fotos/tall-picada.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Carn picada sobre una fusta rodona" width="760" height="507" loading="lazy"></div><figcaption>Carn picada</figcaption></figure></li>
+    <li><figure class="pr-foto"><div><img src="assets/fotos/tall-hamburguesa.webp" srcset="assets/fotos/tall-hamburguesa-petita.webp 400w, assets/fotos/tall-hamburguesa.webp 760w" sizes="(max-width: 860px) 45vw, 315px" alt="Tres hamburgueses crues sobre pissarra" width="760" height="507" loading="lazy"></div><figcaption>Hamburgueses <small>de 120 o 150&nbsp;g</small></figcaption></figure></li>
+  </ul>
+</section>
+
 <section class="canals" id="canals" aria-labelledby="canals-titol">
   <!-- Fitxa de les canals (en Lluc, 11/11/2026): no es compren a la web. El pastor dona el preu segons el que vol el comprador; la fitxa ensenya el preu per kg de cada mida i els botons per trucar o escriure per WhatsApp -->
   <div class="lot-graella">
@@ -128,8 +148,8 @@
     </div>
     <div class="l-peces">
       <ul class="l-llista">
-        <li><span>Mitja canal</span><span id="c-preu-kg-mitja-canal">16,49&nbsp;€/kg</span></li>
-        <li><span>Canal sencera</span><span id="c-preu-kg-canal">15,39&nbsp;€/kg</span></li>
+        <li><span>Mitges canals</span><span id="c-preu-kg-mitja-canal">16,49&nbsp;€/kg</span><small class="l-detall">Una alternativa per a famílies, grups de consum i professionals que necessiten quantitats més grans.</small></li>
+        <li><span>Canals senceres</span><span id="c-preu-kg-canal">15,39&nbsp;€/kg</span><small class="l-detall">Adreçades especialment a professionals de la restauració i particulars interessats.</small></li>
       </ul>
       <p class="l-nota">IVA inclòs. Com que cada vedella pesa diferent, el preu final variarà en funció del pes.</p>
     </div>
@@ -145,6 +165,26 @@
       <div><dt>Com t'arriba</dt><dd>Com la vulguis, en fred. Ho parlem quan ens truquis o ens escriguis.</dd></div>
       <div><dt>Entrega</dt><dd>Només a Catalunya. No va per tandes: s'envia a part, sense esperar cap data. El dia i l'enviament els acordem amb tu.</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- NOVETATS: apartat buit al Word de l'Eloi (19/12/2026). Quan en passi el text: omplir el títol i el paràgraf i treure
+     aquest comentari (una foto, si n'hi ha, va com la de .qui).
+<section class="novetats" id="novetats" aria-labelledby="novetats-titol">
+  <h2 id="novetats-titol">Novetats</h2>
+  <div class="pr-text">
+    <p>[PENDENT: text de l'Eloi]</p>
+  </div>
+</section>
+-->
+
+<section class="porta" aria-labelledby="porta-titol">
+  <!-- Porta a granja.html: els cinc apartats de l'Eloi (On som, La cria, L'alimentació, La raça, L'elaboració) -->
+  <picture><source media="(max-width: 860px)" srcset="assets/fotos/on-som-mobil.webp" width="800" height="600"><img class="porta-foto" src="assets/fotos/on-som.webp" srcset="assets/fotos/on-som-petita.webp 1400w, assets/fotos/on-som.webp 2048w" sizes="100vw" alt="" width="2048" height="1365" loading="lazy"></picture>
+  <div class="porta-text">
+    <h2 id="porta-titol">La granja</h2>
+    <p>On som, com criem les vedelles, què mengen, de quina raça són i com preparem la carn.</p>
+    <a class="boto" href="granja.html">Coneix la granja</a>
   </div>
 </section>
 
@@ -164,8 +204,7 @@
     <details><summary>Quan m'arribarà?</summary><p data-dies>Quan es tanca la tanda, la preparem i te l'enviem: la tens a casa, o a punt per recollir a Sort, uns 00 dies després. El dia que la comanda surt, t'escrivim amb el dia exacte.</p></details>
     <!-- PENDENT: quins pobles tenen entrega a casa i el preu de cada un; el preu per caixa i quants lots hi caben (per al pastor) -->
     <details><summary>Quant costa l'enviament?</summary><p>Si el vens a buscar a Sort, no costa res, siguis d'on siguis. Si vols que te'l portem a casa, a Sort també és gratis, i a la resta de Catalunya te l'enviem en caixa, amb un preu fix per caixa. Fora de Catalunya, de moment no enviem. Quan posis el codi postal veuràs el preu abans de pagar.</p></details>
-    <!-- PENDENT: com va empaquetada la carn -->
-    <details><summary>Com arriba en fred?</summary><p>Sempre en fred. A casa te la portem nosaltres en un vehicle refrigerat; a la resta de Catalunya va en caixa, també en fred; i si la reculls a Sort, la tens freda quan hi passes.</p></details>
+    <details><summary>Com arriba en fred?</summary><p>Sempre en fred i envasada al buit, en racions individuals o petites quantitats. A casa te la portem nosaltres en un vehicle refrigerat; a la resta de Catalunya va en caixa, també en fred; i si la reculls a Sort, la tens freda quan hi passes.</p></details>
     <!-- PENDENT: què es fa si no hi ha ningú, quan la porta ell i quan va en caixa -->
     <details><summary>I si no hi soc quan arriba?</summary><p>El dia que surt, t'escrivim amb el dia exacte, perquè sàpigues quan arriba. Si saps que no hi seràs, digues-nos-ho a les notes de l'entrega.</p></details>
     <!-- PENDENT: màxim de lots per comanda -->
@@ -202,11 +241,11 @@
 
 <noscript><p class="avis-noscript">Per demanar, truca'ns al <a href="tel:+34646455128">646 455 128</a>.</p></noscript>
 
-<script src="js/dades.js"></script>
-<script src="js/magatzem.js"></script>
-<script src="js/comu.js"></script>
-<script src="js/moviment.js"></script>
-<script src="js/home.js"></script>
-<script src="js/vista-mobil.js"></script>
+<script src="js/dades.js" defer></script>
+<script src="js/magatzem.js" defer></script>
+<script src="js/comu.js" defer></script>
+<script src="js/moviment.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/vista-mobil.js" defer></script>
 </body>
 </html>

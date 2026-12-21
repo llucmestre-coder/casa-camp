@@ -58,7 +58,7 @@
 
   function pintaResum(c) {
     const r = C.resumCompra(c.producte, c.lots, c.client.cp, c.enviament || {});
-    const quantitat = c.producte === 'lot' ? `${C.lots(c.lots)} · ${c.lots * D.lot.kg} kg` : 'Quantitat: 1';
+    const quantitat = c.producte === 'lot' ? `${C.lots(c.lots)} · ${D.pesText(c.lots)}` : 'Quantitat: 1';
     const recull = !r.aPart && r.env.lliurament === 'recull';
     const env = r.aPart ? 'Per acordar' : r.env.complet ? (recull ? '0 €' : r.env.etiqueta) : '—';
     const k = c.client;

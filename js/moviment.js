@@ -152,6 +152,9 @@
       barra.classList.add('mv-entra');
       setTimeout(() => barra.classList.remove('mv-entra'), (e.places * T.entraTram + T.tram) * tempo() + 60);
     }
+    // El retard s'ha d'aplicar abans que el color: amb els scripts en `defer`, si entren al mateix repintat el navegador
+    // se salta la transició i la franja s'encén tota de cop (8 de 15 vegades, mesurat el 19/12/2026).
+    void barra.offsetWidth;
     pinta(barra);
   }
 
@@ -251,10 +254,10 @@
      Els que entren alhora ho fan un darrere l'altre (T.entrada ms). Si un element ja és a dalt (s'hi ha saltat amb un
      enllaç o s'ha recarregat a mitja pàgina), queda vist i quiet. El hero, la capçalera i la franja no es mouen. Amb
      moviment reduït o sense IntersectionObserver no es marca res: tot queda visible. L'estil és a moviment.css. */
-  const FOTOS = '.qs-foto, .lot .l-foto, .canals .l-foto';
-  const TITOLS = '#qui-titol, #lot-titol, #canals-titol, #segell-titol, #faq-titol';
+  const FOTOS = '.qs-foto, .lot .l-foto, .canals .l-foto, .pr-foto, .g-foto:not(.g-panorama)';
+  const TITOLS = '#qui-titol, #lot-titol, #productes-titol, #canals-titol, #porta-titol, #segell-titol, #faq-titol, #cria-titol, #alimentacio-titol, #raca-titol, #elaboracio-titol';
   const ENTREN = [
-    '.qs-text > p',
+    '.qs-text > p', '.pr-text > p', '.porta-text > p', '.g-text > p',
     '.l-cap > p', '.l-llista > li', '.l-nota', '.l-caixa', '.l-info > div',
     '.segell ul > li',
     '.faq details', '.faq-final',

@@ -190,11 +190,11 @@
     el('pas-1-titol').textContent = lot ? '1. Quants lots vols' : '1. Què demanes';
     el('quant').hidden = !lot;
     Moviment.text(el('q-num'), S.lots, 'balanca');
-    Moviment.text(el('q-unitat'), S.lots === 1 ? 'lot de 5 kg' : `lots, ${S.lots * D.lot.kg} kg`);
+    Moviment.text(el('q-unitat'), S.lots === 1 ? 'lot de 5 kg' : `lots, ${D.pesText(S.lots)}`);
     el('q-menys').disabled = S.lots <= 1;
     el('q-mes').disabled = S.lots >= maxLots();
     const e = etiquetes();
-    Moviment.html(el('q-resum'), lot ? `${C.lots(S.lots)} · ${esc(e.preu)} <span>(cada lot, ${D.lot.kg} kg)</span>` : `${esc(NOMS_CANAL[S.producte])} · ${esc(e.preu)}`);
+    Moviment.html(el('q-resum'), lot ? `${C.lots(S.lots)} · ${esc(e.preu)} <span>(cada lot, ${D.pesText(1)})</span>` : `${esc(NOMS_CANAL[S.producte])} · ${esc(e.preu)}`);
     const alMaxim = lot && S.lots >= maxLots();
     el('q-max').hidden = !alMaxim;
     if (alMaxim) el('q-max').textContent = `En una comanda hi caben com a màxim ${maxLots()} lots.`;

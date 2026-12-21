@@ -73,24 +73,25 @@ Quatre coses no són a `dades.js`, i s'han de canviar a mà als fitxers HTML:
 
 ## Fotos pendents (`FOTO REAL PENDENT`)
 
-Les tres fotos de la home són de stock (Unsplash, llicència lliure) i es poden substituir per les del pastor. Al codi
-cada una porta el comentari `<!-- FOTO REAL PENDENT: … -->`; es troben amb una cerca d'aquest text.
+Les fotos són de la sessió feta a la granja (desembre de 2026), menys una, que encara és de stock (Unsplash, llicència
+lliure). Al codi porta el comentari `<!-- FOTO REAL PENDENT: … -->`.
 
 | Foto | On és | Fitxers | Què hi ha d'anar | Mida i format |
 |---|---|---|---|---|
-| Portada | Hero de `index.html` | `assets/fotos/hero.webp` (ara, una foto provisional de 2048 px), `hero-1600.webp` (1600 px) i `hero-mobil.webp` (vertical) | Les vaques o la finca, amb espai per al text a l'esquerra | Horitzontal, 2400 × 1245 px, WebP. El mòbil, una versió vertical de 747 × 1245 px |
-| Som a Casa Camp | Secció «Som a Casa Camp» | `assets/fotos/qui.webp` | La finca o les vaques a la pastura | 1400 × 933 px (3:2), WebP |
-| El lot | Secció «Què hi ha en un lot» | `assets/fotos/lot.webp` | El lot obert, amb les sis peces (picada, hamburguesa, filet, estofat, xurrasco i entrecot) | 1400 × 951 px, WebP |
+| Les canals | Secció «Vedella sencera o mitja» de `index.html`; també a la compra i al pagament | `assets/fotos/canal.webp` | Com arriba una canal o una mitja canal | 1400 × 933 px (3:2), WebP |
 
 Per substituir-les, desa la foto nova amb el mateix nom i mida, mantén l'atribut `alt` (descriu-hi el que es veu de
-debò) i treu el comentari `FOTO REAL PENDENT`. La del lot, ara, no concorda del tot amb les peces reals: és
-la que més convé canviar. Quan hi sigui la foto real del lot obert es pot decidir si hi tornen les marques per peça.
+debò) i treu el comentari `FOTO REAL PENDENT`.
+
+La resta tenen dues mides: la gran i la petita (`-petita`), que el navegador tria segons la pantalla. Si en canvies una,
+canvia les dues. La del lot en té tres: `lot.webp`, `lot-840.webp` (la compra) i `lot-mobil.webp` (vertical).
 
 ## Pàgines
 
 | Pàgina | Què és |
 |---|---|
-| `index.html` | La home: qui som, el lot, les canals, el segell ecològic i les preguntes. El botó «Demana el teu lot» de la fitxa porta a la pàgina de compra. |
+| `index.html` | La home: qui som, el lot, els productes, les canals, la porta a «La granja», el segell ecològic i les preguntes. El botó «Demana el teu lot» de la fitxa porta a la pàgina de compra. |
+| `granja.html` | On som, la cria i l'engreix, l'alimentació, la raça i l'elaboració. Cada apartat és un bloc independent. |
 | `panell/` | El panell del pastor: tandes, comandes, transport, correus i configuració. Només s'obre amb el mode de presentació. |
 | `avis-legal.html`, `privacitat.html`, `galetes.html` | Esquelets legals. Falten les dades del titular (raó social, NIF i adreça) i quatre dades més que es marquen `[PENDENT]`. |
 | `404.html` | Pàgina d'error. |
