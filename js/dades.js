@@ -92,7 +92,7 @@
       // transportista no surt mai a la web pública.
       enviament: {
         rodalies: {
-          recollida: { nom: 'Sort', lloc: 'Cooperativa del Pallars, carrer del Doctor Carles Pol i Aleu, 28', horari: '[PENDENT: horari de la recollida]' },
+          recollida: { nom: 'Sort', lloc: 'Cooperativa del Pallars, carrer del Doctor Carles Pol i Aleu, 28', horari: 'De dilluns a divendres, de 9 a 14 h i de 16 a 19 h; dissabtes, de 9 a 13 h' },
           pobles: [],
         },
         catalunya: { provincies: ['08', '17', '25', '43'], preuCaixa: 0, lotsPerCaixa: 1, mostra: true, etiquetaMostra: '00 €' },
