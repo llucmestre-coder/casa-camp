@@ -29,3 +29,8 @@ node_modules/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Panell de la maqueta: fora del repo públic (en Lluc, 21/12/2026). Es queda al disc: les proves del magatzem l'importen.
+panell/
+js/panell.js
+css/panell.css

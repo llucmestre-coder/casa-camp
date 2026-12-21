@@ -144,6 +144,7 @@ body.cp{background:var(--superficie)}
 
 /* ---------- Formulari ---------- */
 .cp-compra h1{margin:0 0 .5rem;font-size:var(--t-h2);font-weight:var(--pes-titol);line-height:1.05}
+.cp-accepta{margin:.8rem 0 0;font-size:var(--t-petit);color:var(--text-2)}
 .cp-peu{padding-top:1.5rem;font-size:var(--t-petit);color:var(--text-2)}
 .cp-peu nav{display:flex;gap:1.2rem}
 .cp-peu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}

@@ -74,11 +74,6 @@
     $$('[data-dies]').forEach((p) => {
       p.textContent = p.dataset.plantilla.replace('{dies}', C.diesEntrega());
     });
-
-    // Accés al panell: només amb el mode de presentació (la home pública no el ensenya)
-    const panell = el('peu-panell');
-    panell.hidden = !M.presentacio();
-    panell.href = C.ambPresentacio('panell/');
   }
 
   pintaFix();
