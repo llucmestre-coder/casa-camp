@@ -82,7 +82,8 @@
       // A casa, el cost depèn del codi postal, en tres zones:
       //  1. `rodalies`: taula de pobles amb repartiment propi (el porta el pastor amb vehicle refrigerat) i preu per poble.
       //     Cada poble té la llista tancada dels seus CP (`cps`); un CP pot ser de diversos pobles i llavors el full demana
-      //     el poble. Només Sort (25560), gratis: el pastor no reparteix als pobles del voltant (15/11/2026).
+      //     el poble. Buida (el pastor, 21/12/2026): a casa es paga a tot arreu, també a Sort, que va en caixa com la
+      //     resta de Catalunya; només la recollida a la cooperativa és gratis. La taula i les proves es queden per si torna.
       //     `problemesRodalies()` diu si la taula està trencada (la prova és a PLA-eines/proves-magatzem).
       //  2. `catalunya`: la resta de CP que comencen per 08, 17, 25 o 43: preu fix per caixa (cost = caixes × preu).
       //     `lotsPerCaixa` és de mostra, pendent del pastor.
@@ -91,8 +92,8 @@
       // transportista no surt mai a la web pública.
       enviament: {
         rodalies: {
-          recollida: { nom: 'Sort', lloc: '[PENDENT: lloc exacte de la recollida a Sort]', horari: '[PENDENT: horari de la recollida]' },
-          pobles: [{ nom: 'Sort', cps: ['25560'], preuCasa: 0, preuMostra: false }],
+          recollida: { nom: 'Sort', lloc: 'Cooperativa del Pallars, carrer del Doctor Carles Pol i Aleu, 28', horari: '[PENDENT: horari de la recollida]' },
+          pobles: [],
         },
         catalunya: { provincies: ['08', '17', '25', '43'], preuCaixa: 0, lotsPerCaixa: 1, mostra: true, etiquetaMostra: '00 €' },
       },
