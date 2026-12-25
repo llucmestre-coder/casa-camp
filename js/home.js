@@ -117,9 +117,10 @@
   }
 
   // La barra del mòbil surt quan el hero ja no és a la pantalla, i s'amaga mentre s'és a les fitxes de compra:
-  // el seu botó porta al lot (en Lluc, 07/11/2026), i allà ja hi ha el botó de la fitxa.
+  // el seu botó porta al lot (en Lluc, 07/11/2026), i allà ja hi ha el botó de la fitxa. També s'amaga al peu, que té
+  // el mateix verd: així el WhatsApp baixa a la cantonada i no tapa els enllaços legals (en Lluc, 26/12/2026).
   const bm = el('demana-mobil');
-  const zones = ['.hero', '#lot', '#canals'].map((s) => document.querySelector(s)).filter(Boolean);
+  const zones = ['.hero', '#lot', '#canals', '.peu'].map((s) => document.querySelector(s)).filter(Boolean);
   if (bm && zones.length && 'IntersectionObserver' in window) {
     const dins = new Set();
     const obs = new IntersectionObserver((entrades) => {
