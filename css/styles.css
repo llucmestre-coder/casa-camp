@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 /* Capçalera fixa (en Lluc, 07/11/2026): sobre el hero és transparent; en sortir-ne pren el verd fosc i s'aprima
    (classe .solida, la posa js/home.js). Les seccions amb ancoratge deixen lloc a sota (scroll-margin-top). */
 .cap{position:fixed;inset:0 0 auto;z-index:16;display:flex;align-items:center;justify-content:space-between;padding:12px var(--x);transition:background-color .25s ease,padding .25s ease,box-shadow .25s ease}
-.cap img{width:120px;height:120px;transition:width .25s ease,height .25s ease}
+.cap img{width:136px;height:136px;transition:width .25s ease,height .25s ease}
 .cap.solida{padding-block:6px;background:var(--fosc);box-shadow:0 2px 12px rgba(15,31,23,.18)}
 .cap.solida img{width:56px;height:56px}
 section[id],[id^="faq-"]{scroll-margin-top:72px}
@@ -97,6 +97,8 @@ section[id],[id^="faq-"]{scroll-margin-top:72px}
 /* ---------- Hero: la foto ocupa tota la pantalla en entrar (100svh) i la franja queda a sota ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;color:#fff;background:var(--fosc)}
 .hero picture{display:contents}
+/* Amb display:contents, cada <source> buit feia de fila de la graella i empenyia el text avall (119 px amb un, 159 amb dos; 25/12/2026) */
+.hero source{display:none}
 .hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
 /* vel calculat amb el pitjor cas, una foto blanca (§4): ≥ .66 de negre fins al 46 % de l'amplada */
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,31,23,.82) 0,rgba(15,31,23,.66) 46%,rgba(15,31,23,.18) 78%,rgba(15,31,23,.05) 100%),linear-gradient(180deg,rgba(15,31,23,.35) 0,rgba(15,31,23,0) 25%)}
@@ -347,10 +349,15 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
 @media (max-width:860px){
   /* Amb el logo més gran (10/12/2026) la capçalera fixa tapava el títol del lot en arribar-hi amb «Demana» */
   section.lot{scroll-margin-top:44px}
-  /* Cim i ramat a la vista (Eloi, 21/12/2026): text a baix i la part de dalt, més clara */
-  .hero{align-items:end}
-  .hero-text{padding-bottom:44px}
-  .hero::after{background:linear-gradient(180deg,rgba(15,31,23,.42) 0,rgba(15,31,23,.16) 22%,rgba(15,31,23,.2) 50%,rgba(15,31,23,.7) 68%,rgba(15,31,23,.74) 92%,rgba(15,31,23,.5) 100%)}
+  /* Cim sencer, text més amunt i ramat a la vista (Eloi, 22/12/2026; en Lluc tria la variant «cel allargat»): retall
+     més ample amb el cel allargat, ancorat a baix perquè el cim quedi sota la capçalera a qualsevol alçada. El títol
+     i el paràgraf acaben a un terç de baix (sobre el ramat) i el botó baixa a l'alçada del de WhatsApp (56 px a 16 px
+     de baix; el botó en fa 44, per això 16 + 6). */
+  .hero-foto{object-position:50% 100%}
+  .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:none;margin:0;padding:92px var(--marge-x) 35svh}
+  .hero-text p{margin-bottom:0}
+  .hero-text .boto{position:absolute;left:var(--marge-x);bottom:calc(22px + env(safe-area-inset-bottom))}
+  .hero::after{background:linear-gradient(180deg,rgba(15,31,23,.30) 0,rgba(15,31,23,0) 17%,rgba(15,31,23,0) 27%,rgba(15,31,23,.58) 40%,rgba(15,31,23,.62) 64%,rgba(15,31,23,.06) 74%,rgba(15,31,23,0) 86%,rgba(15,31,23,.22) 100%)}
   .qui{grid-template-columns:minmax(0,1fr);grid-template-areas:"titol" "text" "foto"}
   /* Fitxes del lot i de les canals al mòbil (en Lluc, 07/11/2026): foto a l'esquerra i peces a la dreta, tot més
      compacte perquè no calgui tant scroll. Abans: foto a tota l'amplada i 1.367 px de secció. */
@@ -401,11 +408,31 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
   .peu{padding-bottom:88px}
   .peu-simple{padding-bottom:24px}
 }
+/* Tauleta vertical (601-860 px): retall propi amb una mica de cel afegit (hero-tauleta.webp, en Lluc, 23/12/2026:
+   «cel moderat»), ancorat a baix pel bloc de dalt, perquè el cim quedi sota el menú; la del mòbil, més estreta que
+   la pantalla, el tallava. El text puja una mica perquè no caigui sobre el ramat (Eloi, 22/12/2026). */
+@media (min-width:601px) and (max-width:860px) and (orientation:portrait){
+  .hero-text{padding-bottom:42svh}
+}
 @media (max-width:600px){
-  .cap img{width:92px;height:92px}
+  /* Logo una mica més gran (Eloi, 22/12/2026): 136 / 104 px (abans 120 / 92). L'enllaç en una línia, perquè hi càpiga */
+  .cap img{width:104px;height:104px}
   .cap.solida img{width:52px;height:52px}
+  .cap-nav{gap:.8rem}
+  .cap-enllac{white-space:nowrap;font-size:.9rem}
   .franja .barra{width:150px}
   .segell ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:380px){
+  /* Mòbils estrets (360 px): el logo de 104 px tocava l'enllaç */
+  .cap img{width:90px;height:90px}
+  .cap-nav{gap:.6rem}
+  .cap-enllac{font-size:.84rem}
+  .cap .boto{padding-inline:.85rem}
+}
+@media (max-height:500px) and (orientation:landscape){
+  /* Mòbil girat: el logo gran trepitjava el títol del hero (25/12/2026) */
+  .cap img{width:60px;height:60px}
 }
 
 /* Base de .interruptor: també la fa servir el panell (button.interruptor, css/panell.css); la resta de l'interruptor del formulari de compra és a css/compra.css */

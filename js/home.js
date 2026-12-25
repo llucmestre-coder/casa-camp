@@ -101,14 +101,15 @@
     }));
   }
 
-  // La capçalera és fixa: transparent sobre el hero i verd fosc quan el hero ja ha passat per sota seu.
+  // La capçalera és fixa: transparent amb la pàgina a dalt de tot i verd fosc tan bon punt es baixa (en Lluc,
+  // 23/12/2026; abans, només en sortir del hero, i el logo gran passava per damunt del títol).
   const capca = document.querySelector('.cap');
   const heroCap = document.querySelector('.hero');
   if (capca && heroCap) {
     let pendent = false;
     const mira = () => {
       pendent = false;
-      capca.classList.toggle('solida', heroCap.getBoundingClientRect().bottom <= capca.offsetHeight);
+      capca.classList.toggle('solida', scrollY > 8);
     };
     addEventListener('scroll', () => { if (!pendent) { pendent = true; requestAnimationFrame(mira); } }, { passive: true });
     addEventListener('resize', mira, { passive: true });
