@@ -134,7 +134,7 @@ body.cp{background:var(--superficie)}
 .cp-xifres div{display:flex;justify-content:space-between;gap:1rem}
 .cp-xifres dt{color:var(--sobre-fosc-2)}
 .cp-xifres dd{margin:0}
-.cp-xifres .cp-total{align-items:baseline;margin-top:.5rem;padding-top:.8rem;border-top:1px solid var(--oliva-500)}
+.cp-xifres .cp-total{align-items:baseline;margin-top:.5rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.4)}
 .cp-xifres .cp-total dt{color:var(--sobre-fosc);font-weight:700}
 .cp-xifres .cp-total dd{font:var(--pes-titol) 1.9rem/1.1 var(--f-titol);letter-spacing:var(--track)}
 /* Mentre no hi ha total (falta el codi postal o la tria d'enviament), el guió no pesa com una xifra */

@@ -15,12 +15,13 @@
      gris verdós és el neutre de la paleta. Res de granat: el botó també és de la paleta. */
   --oliva-950:#0F1F17; --oliva-900:#1E3A2E; --oliva-700:#3E5A3F; --oliva-500:#6B7F67; --oliva-300:#C7CBB8;
   --oliva-200:#DCDFD0; --oliva-100:#E7E9DF; --oliva-50:#F2F3EC; --gris-verd:#3D4337;
-  /* Tokens per funció, 60-30-10 (peça 12): 60 % el fons clar (50 i blanc), 30 % el verd bosc (900: franja, peu i
-     text 950), 10 % l'accent (el botó, 900, i els enllaços i el focus, 700).
+  /* Tokens per funció, 60-30-10 (peça 12): 60 % el fons clar (50 i blanc), 30 % el verd de les franges (#566A52: capçalera,
+     franja, bandes i peu; variant D, en Lluc, 25/12/2026; abans, el 900) i el text 950, 10 % l'accent (el botó, 900, i
+     els enllaços i el focus, 700).
      Contrast: text 950 sobre 50 15,3:1 · gris verdós sobre 50 9,2:1 · 700 sobre 50 6,9:1 · blanc sobre 900 12,4:1 ·
-     300 sobre 900 7,5:1. El 500 (3,9:1 sobre 50) només per a línies, icones i vores, mai per a text. */
+     blanc sobre #566A52 5,87:1 · 100 sobre #566A52 4,78:1 (el 300 no arriba a 4,5:1). El 500 (3,9:1 sobre 50) només per a línies, icones i vores, mai per a text. */
   --fons:var(--oliva-50); --superficie:#FFFFFF; --bloc:#FFFFFF; --text:var(--oliva-950); --text-2:var(--gris-verd);
-  --fosc:var(--oliva-900); --sobre-fosc:#FFFFFF; --sobre-fosc-2:var(--oliva-300);
+  --fosc:#566A52; --sobre-fosc:#FFFFFF; --sobre-fosc-2:var(--oliva-100);
   --cta:var(--oliva-900); --cta-fosc:var(--oliva-950); --sobre-cta:#FFFFFF; --accent:var(--oliva-700); --tria:var(--oliva-100);
   --linia:var(--oliva-300); --vora:var(--oliva-500); --suau:var(--oliva-200);
   --error:#9B2C22; /* estat, fora de la paleta: un error ha de semblar un error (7,6:1 sobre blanc) */
@@ -54,11 +55,15 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 @media (hover:hover){.boto:hover{background:var(--cta-fosc)}}
 .boto:active{background:var(--cta-fosc)}
 .boto-ample{width:100%}
-/* Botons sobre fons fosc (capçalera, hero i barra del mòbil): el verd clar de la paleta, perquè ressaltin (en Lluc,
-   07/11/2026). Text 950 sobre 300: 10,3:1; el botó sobre la banda fosca, 7,3:1. El 500 amb text blanc no arriba (4,3:1). */
-.cap .boto,.hero .boto,.demana-mobil .boto{background:var(--oliva-300);color:var(--oliva-950)}
-@media (hover:hover){.cap .boto:hover,.hero .boto:hover,.demana-mobil .boto:hover{background:var(--oliva-200)}}
-.cap .boto:active,.hero .boto:active,.demana-mobil .boto:active{background:var(--oliva-200)}
+/* Botons sobre foto (hero i capçalera transparent): el verd clar de la paleta, perquè ressaltin (en Lluc, 07/11/2026).
+   Text 950 sobre 300: 10,3:1. Sobre les franges (capçalera sòlida i barra del mòbil), el botó fosc de sempre, amb text
+   blanc (variant D, 25/12/2026): el botó hi fa 2,1:1 contra la franja; el text, 12,4:1. */
+.cap .boto,.hero .boto{background:var(--oliva-300);color:var(--oliva-950)}
+@media (hover:hover){.cap .boto:hover,.hero .boto:hover{background:var(--oliva-200)}}
+.cap .boto:active,.hero .boto:active{background:var(--oliva-200)}
+.cap.solida .boto{background:var(--cta);color:var(--sobre-cta)}
+@media (hover:hover){.cap.solida .boto:hover{background:var(--cta-fosc)}}
+.cap.solida .boto:active{background:var(--cta-fosc)}
 .boto-sec{background:transparent;color:var(--cta);box-shadow:inset 0 0 0 1.5px var(--cta);font-size:.94rem}
 @media (hover:hover){.boto-sec:hover{background:var(--tria);color:var(--cta-fosc)}}
 .boto-sec:active{background:var(--tria);color:var(--cta-fosc)}
@@ -78,10 +83,10 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 /* ---------- Barra de la tanda: part plena oliva 500 sobre una pista oliva 300 (els teus lots, 900) ---------- */
 .barra{--b-ple:var(--oliva-500);--b-pista:var(--linia);position:relative;height:10px;border-radius:999px;background:var(--b-pista);overflow:hidden}
 .barra>i{display:block;height:100%;width:0;border-radius:inherit;background:var(--b-ple)}
-.franja .barra{--b-ple:var(--sobre-fosc);--b-pista:rgba(255,255,255,.28);width:200px;flex:none}
+.franja .barra{--b-ple:var(--sobre-fosc);--b-pista:rgba(15,31,23,.32);width:200px;flex:none}
 
 /* ---------- Capçalera ---------- */
-/* Capçalera fixa (en Lluc, 07/11/2026): sobre el hero és transparent; en sortir-ne pren el verd fosc i s'aprima
+/* Capçalera fixa (en Lluc, 07/11/2026): sobre el hero és transparent; en sortir-ne pren el verd de les franges i s'aprima
    (classe .solida, la posa js/home.js). Les seccions amb ancoratge deixen lloc a sota (scroll-margin-top). */
 .cap{position:fixed;inset:0 0 auto;z-index:16;display:flex;align-items:center;justify-content:space-between;padding:12px var(--x);transition:background-color .25s ease,padding .25s ease,box-shadow .25s ease}
 .cap img{width:136px;height:136px;transition:width .25s ease,height .25s ease}
