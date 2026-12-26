@@ -98,10 +98,9 @@
         catalunya: { provincies: ['08', '17', '25', '43'], preuCaixa: 0, lotsPerCaixa: 1, mostra: true, etiquetaMostra: '00 €' },
       },
 
-      // Dies entre que es tanca la tanda i l'entrega (variable {diesEntrega} de PLA-COPY.md). [PENDENT: pregunta 5 del
-      // pastor]. `etiquetaMostra` és la xifra de mostra que ensenyen la web i els correus («uns 00 dies»), com
-      // `000 €` als imports; quan el pastor la doni: dies = N, mostra = false.
-      diesEntrega: { dies: 10, mostra: true, etiquetaMostra: '00' },
+      // Dies, com a màxim, entre que es tanca la tanda i l'entrega (en Lluc, 26/12/2026): la web diu «en un màxim de 2 dies».
+      // Si canvia, també s'ha de canviar a mà a condicions.html (punt 3) i al text de reserva d'index.html.
+      diesEntrega: { dies: 2 },
 
       // Formes de pagament (simulades): només aquestes tres, sense Bizum.
       // `metodesTelefon`: com paga qui fa la comanda per telèfon (la comanda queda «pendent» fins que es cobra).

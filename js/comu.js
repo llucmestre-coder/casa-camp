@@ -47,8 +47,8 @@
     return lots(quantitat);
   }
 
-  // Dies entre que es tanca la tanda i l'entrega: xifra de mostra fins que el pastor la doni (dades.diesEntrega)
-  const diesEntrega = () => (D.diesEntrega.mostra ? D.diesEntrega.etiquetaMostra : String(D.diesEntrega.dies));
+  // Dies, com a màxim, entre que es tanca la tanda i l'entrega (dades.diesEntrega)
+  const diesEntrega = () => String(D.diesEntrega.dies);
 
   // `?presentacio` es desa a localStorage; si el navegador no en té, es perd en canviar de pàgina. Per això els
   // enllaços entre pàgines el tornen a posar quan el mode és actiu.

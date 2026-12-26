@@ -53,7 +53,7 @@ dades desades al navegador, prem «Restableix les dades d'exemple» al panell pe
 | Peces del lot | `peces` | Una línia per peça, amb nom i `grams`. La suma és el pes real; el lot es diu «de 5 kg» per `lot.kg`. |
 | Places per tanda | `tandes.places` | Ara 26. |
 | Temps entre dues dates límit | `tandes.periodeSetmanes` | Setmanes. Quan sigui definitiu, posa `periodePendent: false`. |
-| Dies fins a l'entrega | `diesEntrega` | `dies: N` i `mostra: false`. Mentre sigui de mostra, la web diu «uns 00 dies». |
+| Dies fins a l'entrega | `diesEntrega` | `dies: 2` (en Lluc, 26/12/2026): la web diu «en un màxim de 2 dies». Si canvia, també a `condicions.html` (punt 3) i `index.html`. |
 | Zona d'enviament gratuït | `enviament.rodalies` | `cps` és la llista de codis postals on el pastor reparteix ell mateix. Afegeix-hi cada codi entre cometes. `nom` és com es diu la zona. |
 | Enviament fora d'aquesta zona | `enviament.resta` | `import` en euros i `mostra: false`. De moment és `00 €`. Si en algun moment hi ha més d'una tarifa, caldrà tocar `costEnviament(cp)`, al mateix fitxer. |
 | Transportista | `enviament.transportista.nom` | No surt a la web pública; només és una referència interna. |

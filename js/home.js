@@ -17,7 +17,7 @@
     p.dataset.plantilla = p.textContent.replace(/\b26\b/g, '{places}');
   });
   $$('[data-dies]').forEach((p) => {
-    p.dataset.plantilla = p.textContent.replace(/\b00 dies\b/g, '{dies} dies');
+    p.dataset.plantilla = p.textContent.replace(/\b2 dies\b/g, '{dies} dies');
   });
 
   function pintaFix() {
@@ -61,7 +61,7 @@
     pb.setAttribute('aria-valuenow', o.lots);
     pb.setAttribute('aria-label', `Lots reservats a la tanda: ${o.lots} de ${places}`);
     barra('t-barra', o);
-    el('t-entrega').textContent = `Uns ${C.diesEntrega()} dies després que es tanqui la tanda.`;
+    el('t-entrega').textContent = `En un màxim de ${C.diesEntrega()} dies després que es tanqui la tanda.`;
 
     // Barra fixa del mòbil
     // Sense número de tanda, com la franja (jutge, 02/11/2026: al comprador no li diu res)

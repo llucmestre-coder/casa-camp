@@ -50,7 +50,7 @@
     if (!a.ok) return '';
     if (!D.productes[c.producte].ocupaPlaces) return "Pagues ara i et truquem per quedar el dia de l'entrega.";
     const on = c.enviament && c.enviament.mode === 'recollida' ? 'la pots recollir a Sort' : 'tens la carn a casa';
-    return `La tanda es tanca com a molt tard el ${C.dataCurta(a.dataLimit)}, i uns ${C.diesEntrega()} dies després ${on}. T'escrivim el dia que surt.`;
+    return `La tanda es tanca com a molt tard el ${C.dataCurta(a.dataLimit)}, i en un màxim de ${C.diesEntrega()} dies ${on}. T'escrivim el dia que surt.`;
   }
 
   // La subscripció, si n'hi ha: una línia al resum i a la confirmació
@@ -249,7 +249,7 @@
       tanda = t && t.ocupacio.plena
         ? `Amb la teva comanda, la <strong>tanda ${a.tandaNumero}</strong> queda plena i tancada. Ara la preparem.`
         : `Va a la <strong>tanda ${a.tandaNumero}</strong>, que es tanca com a molt tard el ${C.dataCurta(a.dataLimit)}.`;
-      ultima = ` ${c.lliurament === 'recull' ? 'La podràs recollir a Sort' : 'La tens a casa'} uns ${C.diesEntrega()} dies després que es tanqui la tanda. Quan surti, t’escriurem amb el dia exacte.`;
+      ultima = ` ${c.lliurament === 'recull' ? 'La podràs recollir a Sort' : 'La tens a casa'} en un màxim de ${C.diesEntrega()} dies després que es tanqui la tanda. Quan surti, t’escriurem amb el dia exacte.`;
     }
     const items = [`Comanda <strong>${esc(c.id)}</strong>`, `${esc(C.producte(c.producte, c.lots))} · ${esc(total)} pagats`, tanda, c.lliurament === 'recull' ? `El recolliràs a Sort: ${esc(D.enviament.rodalies.recollida.lloc)} · ${esc(D.enviament.rodalies.recollida.horari)}` : `T’arriba a: ${esc(client.adreca)}, ${esc(client.cp)} ${esc(client.poblacio)}`];
     if (c.subscripcio) items.push(esc(liniaSub(c.subscripcio, c.lots)));

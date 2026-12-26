@@ -80,10 +80,10 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 .enllac-boto{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--cta);font:600 .94rem/1.4 var(--f-cos);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (hover:hover){.enllac-boto:hover{color:var(--cta-fosc)}}
 
-/* ---------- Barra de la tanda: part plena oliva 500 sobre una pista oliva 300 (els teus lots, 900) ---------- */
-.barra{--b-ple:var(--oliva-500);--b-pista:var(--linia);position:relative;height:10px;border-radius:999px;background:var(--b-pista);overflow:hidden}
+/* ---------- Barra de la tanda: els lots demanats, foscos; els que queden, ressaltats (en Lluc, 26/12/2026) ---------- */
+.barra{--b-ple:var(--oliva-950);--b-pista:var(--oliva-500);position:relative;height:10px;border-radius:999px;background:var(--b-pista);overflow:hidden}
 .barra>i{display:block;height:100%;width:0;border-radius:inherit;background:var(--b-ple)}
-.franja .barra{--b-ple:var(--sobre-fosc);--b-pista:rgba(15,31,23,.32);width:200px;flex:none}
+.franja .barra{--b-ple:rgba(15,31,23,.5);--b-pista:var(--sobre-fosc);width:200px;flex:none}
 
 /* ---------- Capçalera ---------- */
 /* Capçalera fixa (en Lluc, 07/11/2026): sobre el hero és transparent; en sortir-ne pren el verd de les franges i s'aprima
@@ -104,10 +104,11 @@ section[id],[id^="faq-"]{scroll-margin-top:72px}
 .hero picture{display:contents}
 /* Amb display:contents, cada <source> buit feia de fila de la graella i empenyia el text avall (119 px amb un, 159 amb dos; 25/12/2026) */
 .hero source{display:none}
-.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
-/* vel calculat amb el pitjor cas, una foto blanca (§4): ≥ .66 de negre fins al 46 % de l'amplada */
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,31,23,.82) 0,rgba(15,31,23,.66) 46%,rgba(15,31,23,.18) 78%,rgba(15,31,23,.05) 100%),linear-gradient(180deg,rgba(15,31,23,.35) 0,rgba(15,31,23,0) 25%)}
-.hero-text{position:relative;z-index:2;max-width:46rem;padding:92px var(--marge-x);margin-left:calc(var(--x) - var(--marge-x))}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 0}
+/* Ordinador, com al mòbil (en Lluc, 26/12/2026): la foto ancorada a dalt perquè es vegi el cim sencer, el text entre el cim
+   i el ramat, i el vel només darrere del text. En pantalles més estretes que la foto, el 28 % manté el cim i el ramat a dins. */
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 36% at 26% 45%,rgba(15,31,23,.68) 0,rgba(15,31,23,.6) 45%,rgba(15,31,23,0) 100%),linear-gradient(180deg,rgba(15,31,23,.3) 0,rgba(15,31,23,0) 18%)}
+.hero-text{position:relative;z-index:2;max-width:46rem;padding:92px var(--marge-x) calc(92px + 10svh);margin-left:calc(var(--x) - var(--marge-x))}
 .hero h1{font-weight:var(--pes-titol);font-size:var(--t-hero);line-height:1.04;margin:0 0 .7rem;max-width:16ch}
 .hero p{font-size:clamp(1rem,1.2vw,1.125rem);max-width:32rem;margin:0 0 1.25rem}
 
@@ -346,6 +347,9 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
   .marc-mobil-web iframe{display:block;width:390px;height:min(844px,calc(100vh - 40px));border:1px solid var(--vora);border-radius:28px;background:var(--fons)}
   body.vista-mobil-web-activa{overflow:hidden}
 }
+
+/* Ordinador: amb el cim a la vista, l'enllaç del menú cau sobre el cel (1,4:1). Píndola fosca fins que la capçalera és verda */
+@media (min-width:861px){.cap:not(.solida) .cap-enllac{padding:0 1rem;border-radius:var(--radi-boto);background:rgba(15,31,23,.6)}}
 
 /* L'atribut hidden ha de guanyar a qualsevol display de component (botons, grups, targetes) */
 [hidden]{display:none}
