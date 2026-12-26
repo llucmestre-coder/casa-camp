@@ -25,20 +25,23 @@
 .linia-tanda{margin:.8rem 0 0;font-size:.98rem}
 .q-canvi{margin:.6rem 0 0}
 
+/* Camps i errors, com els checkouts d'Allbirds, Ecoalf, PDPAOLA i Minimalism (en Lluc, 26/12/2026): camps de 48 px; en error,
+   només la vora fina i un missatge curt en vermell (el nom del camp segueix gris), i cap avís general a la vista. Amb el
+   focus, la vora i un halo suau en lloc de l'anell gruixut. */
 /* Camps: el títol (un <label> real) va dins del requadre; gran quan el camp és buit, petit a dalt quan és ple o té el focus */
-.camps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.75rem}
-.camp{position:relative;display:grid;gap:.25rem;min-width:0}
+.camps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.65rem}
+.camp{position:relative;display:grid;gap:.2rem;min-width:0}
 .camp.ample{grid-column:1/-1}
 .camp[hidden],.camps[hidden]{display:none}
-.camp label{position:absolute;left:19px;top:8px;font-size:.78rem;font-weight:500;line-height:1.2;color:var(--text-2);pointer-events:none;transition:top .15s,font-size .15s,transform .15s}
-.camp:has(:placeholder-shown:not(:focus)) label{top:28px;transform:translateY(-50%);font-size:1rem}
-.camp input,.camp textarea{width:100%;min-height:56px;padding:1.45rem 18px .4rem;border:1px solid var(--vora);border-radius:var(--radi-camp);background:var(--superficie);color:var(--text);font:400 1rem var(--f-cos)}
-.camp textarea{min-height:84px;resize:vertical}
+.camp label{position:absolute;left:15px;top:6px;font-size:.72rem;font-weight:500;line-height:1.2;color:var(--text-2);pointer-events:none;transition:top .15s,font-size .15s,transform .15s}
+.camp:has(:placeholder-shown:not(:focus)) label{top:24px;transform:translateY(-50%);font-size:.94rem}
+.camp input,.camp textarea{width:100%;min-height:48px;padding:1.2rem 14px .25rem;border:1px solid var(--vora);border-radius:14px;background:var(--superficie);color:var(--text);font:400 1rem var(--f-cos)}
+.camp textarea{min-height:72px;resize:vertical}
+.camp input:focus-visible,.camp textarea:focus-visible{outline:none;border-color:var(--cta);box-shadow:0 0 0 1px var(--cta),0 0 0 4px rgba(30,58,46,.14)}
 .camp:has(textarea) label{pointer-events:none}
-.camp .error{padding-left:19px;color:var(--error);font-size:var(--t-petit);font-weight:600}
-.camp.amb-error input,.camp.amb-error textarea{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
-.camp.amb-error label{color:var(--error)}
-.avis-errors{margin:.8rem 0 0;color:var(--error);font-weight:700}
+.camp .error{padding-left:2px;color:var(--error);font-size:.8rem;line-height:1.35}
+.camp.amb-error input,.camp.amb-error textarea{border-color:var(--error)}
+.camp.amb-error input:focus-visible,.camp.amb-error textarea:focus-visible{border-color:var(--error);box-shadow:0 0 0 1px var(--error),0 0 0 4px rgba(155,44,34,.14)}
 .pas>.boto{margin-top:1rem}
 
 /* Desglossament */

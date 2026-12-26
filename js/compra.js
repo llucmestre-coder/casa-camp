@@ -278,13 +278,13 @@
   /* ---------- Pas 2: dades i validació (en sortir del camp; els errors no esborren res) ---------- */
 
   const MISSATGES = {
-    nom: { buit: 'Escriu el teu nom.' },
-    cognoms: { buit: 'Escriu els cognoms.' },
-    telefon: { buit: 'Escriu un telèfon perquè et puguem trucar.', format: 'Aquest telèfon no sembla complet. Ha de tenir 9 xifres.' },
-    email: { buit: 'Escriu el teu correu: t’hi enviem la confirmació.', format: 'A aquest correu li falta alguna cosa. Ha de ser com nom@exemple.com.' },
-    adreca: { buit: 'Escriu l’adreça on vols rebre la comanda.' },
-    cp: { buit: 'Escriu el codi postal: el necessitem per calcular l’enviament.', format: 'El codi postal té 5 xifres.', provincia: 'De moment no enviem a aquest codi postal. Truca’ns al ' + TEL + ' i en parlem.' },
-    poblacio: { buit: 'Escriu la població.' },
+    nom: { buit: 'Escriu el teu nom' },
+    cognoms: { buit: 'Escriu els cognoms' },
+    telefon: { buit: 'Escriu un telèfon', format: 'Ha de tenir 9 xifres' },
+    email: { buit: 'Escriu el teu correu', format: 'Ha de ser com nom@exemple.com' },
+    adreca: { buit: 'Escriu l’adreça' },
+    cp: { buit: 'Escriu el codi postal', format: 'Ha de tenir 5 xifres', provincia: 'De moment no enviem a aquest codi postal. Truca’ns al ' + TEL + ' i en parlem.' },
+    poblacio: { buit: 'Escriu la població' },
   };
 
   // Només el que es veu: qui recull no envia CP, població ni adreça; a Sort, la població és la del poble
@@ -389,7 +389,7 @@
     const claus = camps.filter((c) => errors[c]);
     const avis = el('avis-errors');
     if (claus.length) {
-      avis.textContent = `Hi ha ${claus.length} ${claus.length === 1 ? 'camp' : 'camps'} per revisar. Els tens marcats en vermell.`;
+      avis.textContent = `Hi ha ${claus.length} ${claus.length === 1 ? 'camp' : 'camps'} per revisar.`;
       avis.hidden = false;
       el('f-' + claus[0]).focus();
       return;
