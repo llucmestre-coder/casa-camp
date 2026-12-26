@@ -18,8 +18,9 @@
 .q-mes{grid-area:mes}
 .q-num{grid-area:num;align-self:end;text-align:center;font:var(--pes-titol) 1.4rem/1.05 var(--f-titol)}
 .q-unitat{grid-area:unitat;align-self:start;text-align:center;font-size:var(--t-petit);color:var(--text-2)}
-.q-resum{margin:.7rem 0 0;font-weight:700}
-.q-resum span{font-weight:400;color:var(--text-2)}
+/* Tota la línia amb el mateix pes (en Lluc, 26/12/2026): les xifres que canvien van dins d'un span (.mv-x) i quedaven fines */
+.q-resum{margin:.7rem 0 0}
+.q-resum span:not(.mv-x){color:var(--text-2)}
 .q-max{margin:.4rem 0 0;font-size:var(--t-petit);color:var(--text-2)}
 .linia-tanda{margin:.8rem 0 0;font-size:.98rem}
 .q-canvi{margin:.6rem 0 0}

@@ -116,16 +116,20 @@
     return env.zona === 'rodalies' ? env.poble || '' : '';
   }
 
+  // L'anell de focus només surt si s'hi ha anat amb el teclat: amb el ratolí o el dit, no (en Lluc, 26/12/2026)
+  const ambTeclat = (e) => !!e && e.matches(':focus-visible');
+
   // Repinta una caixa només si l'HTML ha canviat, i el focus (si hi era dins) torna al mateix control
   function repinta(caixa, h) {
     if (caixa.dataset.h === h) return;
     const a = document.activeElement;
     const clau = a && caixa.contains(a) && a.name ? [a.name, a.value] : null;
+    const anell = ambTeclat(a);
     caixa.dataset.h = h;
     caixa.innerHTML = h;
     if (clau) {
       const nou = Array.from(caixa.querySelectorAll('input')).find((i) => i.name === clau[0] && i.value === clau[1]);
-      if (nou) nou.focus({ focusVisible: true });
+      if (nou) nou.focus({ focusVisible: anell });
     }
   }
 
@@ -356,9 +360,10 @@
   });
   el('env-zona').addEventListener('click', (e) => {
     if (e.target.id !== 'passa-recollida') return;
+    const anell = ambTeclat(e.target);
     triaMode('recollida');
     const r = el('env-tria').querySelector('input[value="recollida"]');
-    if (r) r.focus({ focusVisible: true });
+    if (r) r.focus({ focusVisible: anell });
   });
   el('sub-freq').addEventListener('change', (e) => {
     if (e.target.name !== 'sub-freq') return;
@@ -367,11 +372,12 @@
     liniaRecurrent(etiquetes());
   });
   el('sub-treu').addEventListener('click', () => {
+    const anell = ambTeclat(document.activeElement);
     S.sub = { on: false, freq: null };
     renderSubscripcio();
     liniaRecurrent(etiquetes());
     const primera = el('sub-freq').querySelector('input');
-    if (primera) primera.focus({ focusVisible: true });
+    if (primera) primera.focus({ focusVisible: anell });
   });
   el('f-no-avisos').addEventListener('change', (e) => {
     S.noAvis = e.target.checked;

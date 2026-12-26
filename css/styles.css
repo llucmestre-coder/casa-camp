@@ -95,9 +95,13 @@ h1,h2,h3{font-family:var(--f-titol);letter-spacing:var(--track);text-wrap:balanc
 section[id],[id^="faq-"]{scroll-margin-top:72px}
 .cap .boto{padding:.45rem 1rem;font-size:.94rem}
 .cap-nav{display:flex;align-items:center;gap:clamp(.9rem,2vw,1.6rem)}
-.cap-enllac{display:inline-flex;align-items:center;min-height:44px;color:var(--sobre-fosc);font-weight:600;font-size:.94rem;text-decoration:none}
-.cap-enllac[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-@media (hover:hover){.cap-enllac:hover{text-decoration:underline;text-underline-offset:6px}}
+/* L'enllaç del menú és una píndola, com «Demana» (en Lluc, 26/12/2026): fosca sobre la foto, perquè sobre el cel no es llegia
+   (1,4:1), i transparent amb la capçalera verda. En passar-hi per sobre canvia el fons, sense subratllar; a la pàgina on ja
+   s'és, el fons queda marcat. */
+.cap-enllac{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:var(--radi-boto);background:rgba(15,31,23,.6);color:var(--sobre-fosc);font-weight:600;font-size:.94rem;white-space:nowrap;text-decoration:none}
+.cap.solida .cap-enllac{background:none}
+.cap.solida .cap-enllac[aria-current]{background:rgba(15,31,23,.3)}
+@media (hover:hover){.cap-enllac:hover{background:rgba(15,31,23,.8)}.cap.solida .cap-enllac:hover{background:rgba(15,31,23,.45)}}
 
 /* ---------- Hero: la foto ocupa tota la pantalla en entrar (100svh) i la franja queda a sota ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;color:#fff;background:var(--fosc)}
@@ -348,9 +352,6 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
   body.vista-mobil-web-activa{overflow:hidden}
 }
 
-/* Ordinador: amb el cim a la vista, l'enllaç del menú cau sobre el cel (1,4:1). Píndola fosca fins que la capçalera és verda */
-@media (min-width:861px){.cap:not(.solida) .cap-enllac{padding:0 1rem;border-radius:var(--radi-boto);background:rgba(15,31,23,.6)}}
-
 /* L'atribut hidden ha de guanyar a qualsevol display de component (botons, grups, targetes) */
 [hidden]{display:none}
 
@@ -427,17 +428,22 @@ body.pagina{--x-pag:calc(max(0px,(100% - 46rem) / 2) + var(--marge-x));display:f
   /* Logo una mica més gran (Eloi, 22/12/2026): 136 / 104 px (abans 120 / 92). L'enllaç en una línia, perquè hi càpiga */
   .cap img{width:104px;height:104px}
   .cap.solida img{width:52px;height:52px}
-  .cap-nav{gap:.8rem}
-  .cap-enllac{white-space:nowrap;font-size:.9rem}
+  .cap-nav{gap:.4rem}
+  .cap-enllac{padding-inline:.6rem;font-size:.86rem}
+  .cap .boto{padding-inline:.85rem}
   .franja .barra{width:150px}
   .segell ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:380px){
   /* Mòbils estrets (360 px): el logo de 104 px tocava l'enllaç */
   .cap img{width:90px;height:90px}
-  .cap-nav{gap:.6rem}
-  .cap-enllac{font-size:.84rem}
-  .cap .boto{padding-inline:.85rem}
+  .cap-nav{gap:.3rem}
+  .cap-enllac{padding-inline:.5rem;font-size:.8rem}
+  .cap .boto{padding-inline:.7rem;font-size:.88rem}
+}
+@media (max-width:340px){
+  /* 320 px: no hi cabia i el logo quedava aixafat */
+  .cap img{width:64px;height:64px}
 }
 @media (max-height:500px) and (orientation:landscape){
   /* Mòbil girat: el logo gran trepitjava el títol del hero (25/12/2026) */
